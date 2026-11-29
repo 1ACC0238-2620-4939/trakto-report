@@ -32,20 +32,20 @@
     <th>Apellidos y Nombres</th>
   </tr>
   <tr>
-    <td>u202019409</td>
-    <td>Cesar Alejandro Linares Bernable</td>
+    <td>U20251B991</td>
+    <td>Aguilar Aguayo, Jeferson Renzo</td>
   </tr>
   <tr>
-    <td>U20251B991</td>
-    <td>Aguilar Aguayo Jeferson Renzo</td>
+    <td>U20201A293</td>
+    <td>Chirito Torres, Jose Raul</td>
   </tr>
   <tr>
     <td>U202019498</td>
     <td>Fernandez Garfias, Alexander Piero</td>
   </tr>
   <tr>
-    <td>U20201a293</td>
-    <td>CHirito Torres , Jose Raul</td>
+    <td>U202019409</td>
+    <td>Linares Bernable, Cesar Alejandro</td>
   </tr>
   <tr>
     <td>U20241E406</td>
@@ -63,8 +63,10 @@
 
 | Versión | Fecha | Autor | Descripción de modificación |
 |---|---|---|---|
-| AV1 | 20/09/2026 | Fecha | Creación del informe. Inclusión de la presentación de la startup y del producto, Lean UX, análisis de competidores, entrevistas, Needfinding y Requirements Specification hasta Product Backlog. |
+| AV1 | 20/09/2026 | Equipo Trakto | Creación del informe. Inclusión de la presentación de la startup y del producto, Lean UX, análisis de competidores, entrevistas, Needfinding y Requirements Specification hasta Product Backlog. |
+| TB1 | 18/10/2026 | Equipo Trakto | Desarrollo de capítulos III y IV, guía de estilos, prototipos, Sprint 1, Landing Page inicial, backend base y primera versión móvil. |
 | AV2 | 10/11/2026 | Equipo Trakto | Actualización de artefactos previos, documentación del Sprint 2, evidencias de implementación y pruebas, validación inicial de la aplicación y preparación de videos y despliegue requeridos para AV2. |
+| TB2 | 29/11/2026 | Equipo Trakto | Consolidación integral de cierre TB2 (Sprint 3): separación de producto por segmento (Android transportista y Flutter cliente), autenticación JWT con aislamiento multiempresa, incidencias, métricas, registro atómico de conductores, enrutamiento gratuito OpenStreetMap/OSRM/ORS, pruebas automatizadas y E2E, y corrección de observaciones docentes AV2. |
 
 <h2 align="center">Project Report Collaboration Insights</h2>
 
@@ -4840,6 +4842,80 @@ Durante el Sprint 2, el equipo coordinó las actividades mediante Discord y regi
 
 <div style="page-break-after: always;"></div>
 
+## 4.2.3. Sprint 3 (Cierre TB2)
+
+#### 4.2.3.1. Sprint Planning 3
+
+En el Sprint 3 (cierre TB2) el equipo priorizó el cumplimiento integral de las observaciones docentes de AV2 y la arquitectura de costo cero (USD 0.00 / PEN 0.00):
+
+- **Separación estricta por segmento objetivo:**
+  - **Aplicación Android nativa (`trakto-webapp`, Kotlin + Jetpack Compose + Room):** orientada al segmento de empresas transportistas (supervisor de flota). Integra autenticación JWT, métricas operativas, gestión de conductores con registro atómico en un paso (sin depender de Swagger), CRUD de camiones con eliminación segura (`DELETE` con validación de integridad `409`), programación de viajes con selección de cliente autorizado y búsqueda de lugares en OpenStreetMap, mapa de ruta con polilínea decodificada, seguimiento GPS real, paradas, gestión de incidencias (`DELAY`, `PROBLEM`, `ACCIDENT`) y edición de perfil propio.
+  - **Aplicación Flutter (`trakto-webapp-flutter`, Dart):** orientada exclusivamente al segmento cliente corporativo. Se retiraron las pantallas operativas de flota/transportista y se implementó autenticación por rol `CLIENT`, lista de envíos autorizados filtrables con caché local offline, pantalla de detalle con mapa interactivo **OpenStreetMap (`flutter_map`)**, porcentaje de avance, última posición GPS real, cronología de eventos e incidencias, y edición de perfil propio.
+- **Consolidación del backend (`trakto-backend`, Java 25 + Spring Boot 4.1.1):** seguridad JWT obligatoria en `/api/v1/**`, autorización por rol y aislamiento multiempresa (`carrierOrganizationId` / `clientOrganizationId`, devolviendo `401`/`403` ante accesos no autorizados), enrutamiento vial gratuito OpenRouteService + respaldo real OSRM y geocodificación OSM Nominatim, documentación OpenAPI 3.1 con `bearerAuth` global, y configuración lista para Render Free (Docker 512 MB) + TiDB Cloud Starter.
+- **Actualización de Landing Page (`trakto-website`):** eliminación de puntos finales en titulares principales, descripción explícita de ambas aplicaciones (transportista y cliente) y orden alfabético del equipo.
+
+#### 4.2.3.2. Sprint Backlog 3
+
+| Elemento | Alcance / User Stories | Repositorio y rama | Estado |
+|---|---|---|---|
+| Seguridad JWT, RBAC y multi-tenant | US01, US02, US03, US04, US08, US13 | `trakto-backend` (`feature/trk-003-tb2-closure`) | Completado y probado |
+| Registro atómico de conductores y DELETE seguro de vehículos | US17, US18, US19, US21, US22, US24 | `trakto-backend` + `trakto-webapp` | Completado y probado |
+| Incidencias, métricas operativas, progreso y cronología | US12, US29, US30, US31, US33, US34, US35, US36, US41 | `trakto-backend` + `trakto-webapp` + `trakto-webapp-flutter` | Completado y probado |
+| Geocodificación OSM y rutas viales reales (ORS/OSRM) | US10, US11, US14, US26, US27 | `trakto-backend` + `trakto-webapp` | Completado y probado |
+| Aplicación Flutter exclusiva para clientes con mapa OpenStreetMap | US01–US04, US08, US12, US13, US16, US35, US36, US40, US41 | `trakto-webapp-flutter` (`feature/trk-003-client-app`) | Completado y probado |
+| Ajustes de Landing Page TB2 | Corrección de titulares y dualidad de segmentos | `trakto-website` (`feature/trk-003-landing-tb2`) | Completado y validado |
+| Despliegue público Render/TiDB y Firebase App Distribution | Configuración Docker/Render preparada; activación en cuentas gratuitas | `trakto-backend` + APKs | Pendiente de activación en cuenta gratuita |
+
+#### 4.2.3.3. Development Evidence for Sprint Review
+
+Las mejoras del Sprint 3 fueron registradas con Conventional Commits en ramas dedicadas de cierre (sin modificar `main`/`develop` hasta aprobación del equipo):
+
+- `trakto-backend` — rama `feature/trk-003-tb2-closure`, commit `c3ed079`: filtro JWT + RBAC multi-tenant, módulo `incidents`, endpoints `/api/v1/trips/metrics`, `/api/v1/trips/{id}/progress`, `/api/v1/trips/{id}/events`, `/api/v1/iam/register-driver`, `/api/v1/iam/organizations/clients`, `/api/v1/profiles/me`, `/api/v1/routes/geocode`, `DELETE /api/v1/vehicles/{id}`, adaptador ORS/OSRM y seeder idempotente.
+- `trakto-webapp` (Android nativo transportista) — rama `feature/trk-003-carrier-app`, commits `5cab239`, `fe98902`: autenticación IAM + OkHttp interceptor, registro atómico de conductores, selector de cliente autorizado, búsqueda de lugares OSM, lienzo de ruta vial, incidencias, métricas operativas, edición de perfil propio y eliminación segura de camiones.
+- `trakto-webapp-flutter` (Flutter cliente) — rama `feature/trk-003-client-app`, commit `a83a057`: rediseño exclusivo para clientes (2 pestañas: Envíos y Perfil), autenticación JWT, filtros y caché offline, detalle con mapa OpenStreetMap (`flutter_map`), actualización manual/periódica, incidencias/eventos reales y actualización de AGP a `9.1.1`.
+- `trakto-website` — rama `feature/trk-003-landing-tb2`, commit `5982781`: eliminación de puntos finales en titulares, propuesta para ambos segmentos y equipo en orden alfabético.
+
+#### 4.2.3.4. Testing Suite Evidence for Sprint Review
+
+| Suite | Comando ejecutado | Resultado comprobado |
+|---|---|---|
+| Backend (JUnit 5 + Spring Boot Test) | `./mvnw.cmd -B package` (JDK 25.0.5) | **17/17 PASS** (0 fallos, 0 omitidas) |
+| Backend E2E multi-rol en vivo (JAR + H2 archivo) | Script HTTP 10 pasos (auth, conductor atómico, vehículos, viaje OSRM 204.99 km, GPS, incidencia, visibilidad Andina, bloqueo 403 Pacífico, DELETE 409/204, cierre) | **10/10 PASS** (RAM local: `357–379 MB` con flags `-Xmx320m -XX:+UseSerialGC -Xss256k`) |
+| Android nativo (`trakto-webapp`) | `gradlew.bat :app:testDebugUnitTest :app:assembleDebug` | **8/8 PASS** + APK debug generado (`33.2 MB`) |
+| Flutter cliente (`trakto-webapp-flutter`) | `flutter test` + `flutter build apk --debug` | **3/3 PASS** + APK debug generado sin omitir validaciones (`155.4 MB`) |
+| Instalación en paralelo (Emulador `Pixel_7_Natura` API 33) | `adb install -r` de `pe.trako.traktoroute` y `pe.trako.traktoroute.client` | **PASS** (ambas aplicaciones coexisten y conectan al backend) |
+| Landing Page (`trakto-website`) | Auditoría de HTML/titulares/términos/recursos | **PASS** (0 puntos finales en `h1`–`h3`, 0 términos prohibidos, 0 imágenes faltantes) |
+
+#### 4.2.3.5. Execution Evidence for Sprint Review
+
+A continuación se muestran capturas reales ejecutadas sobre el emulador `Pixel_7_Natura` (API 33) conectado al backend Spring Boot en ejecución:
+
+| Aplicación Android (Transportista) | Aplicación Flutter (Cliente) |
+|---|---|
+| ![Android Login](./assets/images/tb2/01_android_carrier_login.png) | ![Flutter Login](./assets/images/tb2/04_flutter_client_login.png) |
+| ![Android Viajes y Métricas](./assets/images/tb2/02_android_carrier_trips.png) | ![Flutter Mis Envíos](./assets/images/tb2/05_flutter_client_shipments.png) |
+| ![Android Detalle y Mapa](./assets/images/tb2/03_android_carrier_trip_detail_map.png) | ![Flutter Mapa OSM](./assets/images/tb2/06_flutter_client_osm_map.png) |
+
+#### 4.2.3.6. Services Documentation Evidence for Sprint Review
+
+El contrato OpenAPI 3.1 generado en vivo desde `/v3/api-docs` cuenta con **49 rutas** y **56 operaciones HTTP**, esquema de seguridad global `bearerAuth` (HTTP Bearer JWT), operaciones CRUD completas incluyendo `DELETE /api/v1/vehicles/{vehicleId}`, módulos de `IAM`, `Profiles`, `Fleet`, `Routes` (incluyendo geocodificación gratuita OSM), `Trip` (incluyendo métricas, progreso y eventos), `Tracking` e `Incidents`.
+
+#### 4.2.3.7. Software Deployment Evidence for Sprint Review
+
+- **Arquitectura de costo cero (USD 0.00 / PEN 0.00):** `Dockerfile` multi-etapa con usuario no-root (`10001`), límites de memoria para Render Free (`512 MB`), `render.yaml` listo para despliegue desde rama GitHub, perfil `cloud` configurado para **TiDB Cloud Starter** (MySQL TLS puerto `4000`) y enrutamiento gratuito OpenRouteService/OSRM + OpenStreetMap.
+- **Estado de publicación pública:** `[PENDIENTE DE ACTIVACIÓN HUMANA]` — El despliegue HTTPS en Render Free, la creación de la instancia gratuita TiDB Cloud Starter y la publicación de APKs en Firebase App Distribution requieren autenticación personal del responsable en sus respectivas consolas web (sin tarjeta bancaria). La guía operativa paso a paso se encuentra documentada en `diagnostics/TRK-003/TRK-003_DEPLOYMENT.md`.
+
+#### 4.2.3.8. Team Collaboration Insights during Sprint
+
+`[PENDIENTE DE EVIDENCIA HUMANA]` — Adjuntar captura actualizada de GitHub Contributors / Insights tras la revisión y fusión aprobada de las ramas `feature/trk-003-*` por el equipo, así como el registro verídico de evaluación del Team Leader.
+
+#### 4.2.3.9. Sprint Retrospective
+
+- **Lo que funcionó bien:** La separación arquitectónica en dos aplicaciones independientes sobre un mismo backend multi-tenant permitió validar con claridad las necesidades de transportistas y clientes sin mezclar permisos ni pantallas. El uso de OpenStreetMap (Nominatim + OSRM/ORS + `flutter_map`) eliminó la dependencia de APIs de pago.
+- **Oportunidades de mejora:** Completar el despliegue público en Render Free + TiDB Cloud Starter, ejecutar pruebas en teléfono físico Android con GPS en campo y culminar las entrevistas de validación grabadas con representantes reales de ambos segmentos.
+
+<div style="page-break-after: always;"></div>
+
 ### 4.3. Validation Interviews
 
 La validación de Trakto Route considera entrevistas con representantes de las empresas de transporte y los clientes que contratan sus servicios. Las sesiones permiten evaluar la comprensión del Landing Page y la facilidad de uso de la aplicación, identificando oportunidades de mejora.
@@ -4875,21 +4951,17 @@ Las sesiones se evaluarán mediante el formato establecido en el Anexo E. El an�
 
 Cada hallazgo registrará la tarea y pantalla afectadas, la evidencia, la heurística correspondiente, la severidad según el Anexo E y la mejora propuesta.
 
+> **Estado de ejecución de entrevistas de validación (TB2):** `[PENDIENTE DE EVIDENCIA HUMANA]` — El guion estructurado de tareas y la matriz heurística (Anexo E) están preparados para ejecutarse con usuarios reales de ambos segmentos (transportistas y clientes) usando los APKs generados en TB2; no se incluyen sesiones simuladas ni resultados inventados.
+
 <div style="page-break-after: always;"></div>
 
 ## Conclusiones y recomendaciones
 
-El desarrollo de Trakto Route permitió avanzar en la construcción de una solución móvil orientada a mejorar la gestión y trazabilidad de las operaciones de transporte terrestre de carga. A través de la investigación de los segmentos objetivo, las entrevistas, el proceso Lean UX y la definición de requisitos, se identificaron necesidades relacionadas con la centralización de información de viajes, vehículos, conductores y el seguimiento de envíos.
+El desarrollo de Trakto Route a lo largo de los Sprints 1, 2 y 3 consolidó una solución móvil integral de costo cero orientada a mejorar la gestión operativa y la trazabilidad de envíos de carga terrestre en el Perú. La arquitectura final atiende de forma diferenciada a los dos segmentos objetivo: la aplicación Android nativa (`trakto-webapp`) resuelve el flujo diario de las empresas transportistas (conductores, vehículos, viajes, GPS real, paradas, incidencias y métricas), mientras que la aplicación Flutter (`trakto-webapp-flutter`) ofrece a los clientes corporativos visibilidad exclusiva y segura de sus propios despachos con mapa interactivo OpenStreetMap y cronología de eventos.
 
-Durante el Sprint 1, el equipo completó el diseño del Landing Page, los wireframes, mock-ups y prototipos interactivos, además de desarrollar la primera versión de la aplicación Android y avanzar en la implementación del backend. Estos entregables permitieron establecer una base funcional y arquitectónica para el desarrollo progresivo de Trakto Route.
+En el plano técnico, el backend con Java 25 y Spring Boot 4.1.1 integró autenticación JWT, autorización por roles y aislamiento multiempresa (`401`/`403`), geocodificación gratuita con OpenStreetMap Nominatim y cálculo de rutas viales reales con OpenRouteService/OSRM, respaldado por 17 pruebas automatizadas Maven, 10 escenarios E2E multi-rol, 8 pruebas unitarias en Android y 3 pruebas en Flutter.
 
-En el Sprint 2, se continuó con la evolución de la aplicación móvil mediante Kotlin y Jetpack Compose, incorporando avances en la navegación, organización de interfaces y comunicación con servicios REST. Asimismo, se ampliaron los servicios del backend desarrollado con Java y Spring Boot, incluyendo la gestión de viajes, vehículos, conductores y seguimiento, junto con la persistencia de información mediante MySQL. Se realizaron verificaciones de funcionamiento local, conexión con la base de datos y documentación de endpoints mediante Swagger.
-
-Desde el punto de vista técnico, la aplicación de Domain-Driven Design, CQRS y principios de arquitectura de software permitió organizar las responsabilidades del sistema y establecer una separación entre las reglas de negocio, los servicios y la infraestructura. Esto facilitó la evolución de los componentes y proporcionó una estructura para incorporar nuevas funcionalidades.
-
-Como recomendaciones para el Sprint 3, se propone priorizar la integración de las APIs de Google Maps, especialmente los servicios de geocodificación y planificación de rutas, con el propósito de convertir direcciones ingresadas por los usuarios en coordenadas geográficas, representar ubicaciones en mapas y calcular distancias y duraciones estimadas. Asimismo, se recomienda completar la integración entre Android y el backend, mejorar el seguimiento de viajes con registro de paradas y fortalecer las pruebas automatizadas y de integración.
-
-Finalmente, es necesario continuar con las validaciones de la aplicación junto a representantes de los segmentos objetivo, evaluando la facilidad de navegación, comprensión de la información y ejecución de tareas principales. Los resultados permitirán contrastar las hipótesis Lean UX y orientar futuras mejoras del producto.
+Como pasos inmediatos para la sustentación final TB2, se recomienda: (1) activar el despliegue público gratuito del backend en Render Free + TiDB Cloud Starter siguiendo `TRK-003_DEPLOYMENT.md`, (2) distribuir los APKs mediante Firebase App Distribution y ejecutar la prueba de campo en teléfono Android físico, (3) completar las entrevistas de validación grabadas y la evaluación heurística del Anexo E con usuarios reales, y (4) grabar la versión final del video *About the Product* mostrando ambas aplicaciones conectadas.
 
 <div style="page-break-after: always;"></div>
 
@@ -4959,14 +5031,16 @@ JetBrains. (s. f.). *Kotlin coding conventions*. https://kotlinlang.org/docs/cod
 | Figma | Elaboración de wireframes, mock-ups y prototipo interactivo. | [Prototipo Android](https://www.figma.com/proto/iki5xVD77DlyMXdc7jURuv/%E2%9D%96-Untitled-UI-Icons-%E2%80%93-1-100--essential-Figma-icons--Community-?node-id=3304-1968&p=f&t=dASNVbd0gkis1VNP-1&scaling=min-zoom&content-scaling=fixed&page-id=184%3A34401&starting-point-node-id=3304%3A1306) |
 | Lucidchart | Elaboración de Mobile Applications Wireflow Diagrams y Mobile Applications User Flow Diagrams. | [Wireflows](https://lucid.app/lucidchart/16c216a1-8a57-45b4-b935-3eebdfa8efca/edit?viewport_loc=2463%2C2106%2C2064%2C949%2C0_0&invitationId=inv_61427efe-04a5-4da6-99c4-10828bc7d992) / [User Flows](https://lucid.app/lucidchart/8cef2211-8ff9-46c5-b351-2ab7bf62c41e/edit?viewport_loc=-3616%2C2943%2C3288%2C1921%2C0_0&invitationId=inv_0b4dc3ef-dfc5-42b0-9590-027918e81afb) |
 | Trello | Organización del Product Backlog y seguimiento de tareas por Sprint. | [Tablero del proyecto](https://trello.com/invite/b/6a9f35b637f25ac414075cf7/ATTIf84a9d213de599cd378224b9c2fa3fe4F4197A6F/mi-tablero-de-trello) |
-| Git y GitHub | Control de versiones y almacenamiento del reporte y código fuente. | [Reporte](https://github.com/1ACC0238-2620-4939/Report) / [Android](https://github.com/1ACC0238-2620-4939/front) / [Backend](https://github.com/1ACC0238-2620-4939/backend) / [Landing Page](https://github.com/1ACC0238-2620-4939/landing-page) |
+| Git y GitHub | Control de versiones y almacenamiento del informe y código fuente. | [Informe](https://github.com/1ACC0238-2620-4939/trakto-report) / [Android](https://github.com/1ACC0238-2620-4939/trakto-webapp) / [Flutter](https://github.com/1ACC0238-2620-4939/trakto-webapp-flutter) / [Backend](https://github.com/1ACC0238-2620-4939/trakto-backend) / [Landing Page](https://github.com/1ACC0238-2620-4939/trakto-website) |
 | Visual Studio Code | Desarrollo del Landing Page con HTML y CSS. | [Visual Studio Code](https://code.visualstudio.com/) |
-| IntelliJ IDEA | Desarrollo del backend con Java y Spring Boot. | [IntelliJ IDEA](https://www.jetbrains.com/idea/) |
-| Spring Boot | Implementación de los RESTful Web Services. | [Spring Boot](https://spring.io/projects/spring-boot) |
-| Android Studio | Desarrollo y ejecución de la aplicación Android. | [Android Studio](https://developer.android.com/studio) |
-| Kotlin | Lenguaje de programación de la aplicación Android. | [Kotlin](https://kotlinlang.org/) |
-| MySQL | Persistencia central de los datos del sistema. | [MySQL](https://www.mysql.com/) |
-| Railway | Despliegue del Landing Page y backend. | [Railway](https://railway.com/) |
+| IntelliJ IDEA | Desarrollo del backend con Java 25 y Spring Boot 4.1.1. | [IntelliJ IDEA](https://www.jetbrains.com/idea/) |
+| Spring Boot | Implementación de los RESTful Web Services y seguridad JWT. | [Spring Boot](https://spring.io/projects/spring-boot) |
+| Android Studio | Desarrollo y ejecución de las aplicaciones Android y Flutter. | [Android Studio](https://developer.android.com/studio) |
+| Kotlin / Jetpack Compose | Desarrollo de la aplicación móvil nativa para transportistas. | [Kotlin](https://kotlinlang.org/) |
+| Flutter / Dart | Desarrollo de la aplicación móvil multiplataforma para clientes. | [Flutter](https://flutter.dev/) |
+| OpenStreetMap / ORS / OSRM | Mapas, geocodificación y cálculo de rutas viales gratuitos. | [OpenStreetMap](https://www.openstreetmap.org/) |
+| MySQL / TiDB Cloud Starter / H2 | Persistencia relacional local y en la nube sin costo. | [TiDB Cloud](https://www.pingcap.com/tidb-cloud-starter/) |
+| Render Free / Docker | Configuración de despliegue de contenedores del backend sin costo. | [Render](https://render.com/) |
 | Microsoft Stream / OneDrive | Alojamiento y consulta de videos de entrevistas y demostraciones. | [Demostración del prototipo](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202019498_upc_edu_pe/IQDz1xsdKdncT7IZwYQYkurNAcopYM6Z85fVXp6svpAwkpw?e=qOW1e6&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 
 <div style="page-break-after: always;"></div>
