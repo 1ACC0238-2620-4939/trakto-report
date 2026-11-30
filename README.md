@@ -4872,41 +4872,193 @@ En el Sprint 3 (cierre TB2) el equipo priorizó el cumplimiento integral de las 
 
 Las responsabilidades individuales de Sprint 3 quedan pendientes de confirmación por sus autores.
 
-#### 4.2.3.3. Sprint Backlog 3
+##### 4.2.3.3. Sprint Backlog 3
 
-| Elemento | Alcance / User Stories | Repositorio y rama | Estado |
-|---|---|---|---|
-| Seguridad JWT, RBAC y multi-tenant | US01, US02, US03, US04, US08, US13 | `trakto-backend` (`feature/trk-003-tb2-closure`) | Completado y probado |
-| Registro atómico de conductores y DELETE seguro de vehículos | US17, US18, US19, US21, US22, US24 | `trakto-backend` + `trakto-webapp` | Completado y probado |
-| Incidencias, métricas operativas, progreso y cronología | US12, US29, US30, US31, US33, US34, US35, US36, US41 | `trakto-backend` + `trakto-webapp` + `trakto-webapp-flutter` | Completado y probado |
-| Geocodificación OSM y rutas viales reales (ORS/OSRM) | US10, US11, US14, US26, US27 | `trakto-backend` + `trakto-webapp` | Completado y probado |
-| Aplicación Flutter exclusiva para clientes con mapa OpenStreetMap | US01–US04, US08, US12, US13, US16, US35, US36, US40, US41 | `trakto-webapp-flutter` (`feature/trk-003-client-app`) | Completado y probado |
-| Ajustes de Landing Page TB2 | Corrección de titulares y dualidad de segmentos | `trakto-website` (`feature/trk-003-landing-tb2`) | Completado y validado |
-| Despliegue público Render/TiDB y Firebase App Distribution | Configuración Docker/Render preparada; activación en cuentas gratuitas | `trakto-backend` + APKs | Pendiente de activación en cuenta gratuita |
+El objetivo del Sprint 3 es consolidar las funcionalidades de consulta de historiales, filtros, desempeño de las operaciones, actualización de los recursos y gestión del perfil, junto con la integración de los segmentos transportista y cliente corporativo para el Release Review.
 
-#### 4.2.3.4. Development Evidence for Sprint Review
+**Tablero público del Sprint 3:** [Trakto Route | Sprint 3 — TB2 Release Review](https://trello.com/b/idFGZHPj/trakto-route-sprint-3-tb2-release-review).
 
-Las mejoras del Sprint 3 fueron registradas con Conventional Commits en ramas dedicadas de cierre (sin modificar `main`/`develop` hasta aprobación del equipo):
+El tablero fue creado el 30 de noviembre de 2026 como instrumento de seguimiento del cierre. Conserva las doce historias y los 36 Story Points de la planificación original de AV2. Contiene 36 Engineering Tasks individuales y seis tarjetas adicionales de control transversal. Al corte del 30/11/2026, siete tareas están en To-do, 21 en To-Review, ocho en Done y ninguna en In-Process. Done acredita únicamente el alcance individual de la tarea y no la aceptación integral de la historia de usuario. Las estimaciones son propuestas para las actividades de cierre, no horas históricas ni aprobadas; la asignación de responsables se encuentra por confirmar con el equipo. El tablero no sustituye las evidencias históricas de participación.
+
+**Evidencia visual del tablero:**
+
+![Tablero Trello del Sprint 3](./assets/images/tb2-r17/sprint3-trello-actualizado.png)
+
+*Nota.* Captura real del tablero de seguimiento del cierre TB2. Se observan siete tareas To-do, 21 To-Review, ocho Done, ninguna In-Process y seis tarjetas de control. La captura no acredita actividad histórica ni aceptación de historias.
+
+| User Story ID | User Story Title | Work-Item / Task ID | Title | Description | Estimation (Hours) | Assigned To | Status |
+|---|---|---|---|---|---:|---|---|
+| US13 | Consultar historial de viajes | ET-US13-01 | Consulta de viajes históricos autorizados | Historial y aislamiento de lista observados; faltan criterios históricos completos. | 3 | Por confirmar | To-Review |
+| US13 | Consultar historial de viajes | ET-US13-02 | Lista de historial en cliente | Lista histórica y acceso al detalle visibles en Flutter R11. | 4 | Por confirmar | Done |
+| US13 | Consultar historial de viajes | ET-US13-03 | Prueba de datos y estado vacío | Viaje finalizado y búsqueda vacía observados; falta cuenta sin historial. | 2 | Por confirmar | To-Review |
+| US16 | Filtrar historial de viajes | ET-US16-01 | Criterios de filtro del escenario original | Pendiente de comprobación del escenario original. | 2 | Por confirmar | To-do |
+| US16 | Filtrar historial de viajes | ET-US16-02 | Interfaz y estado de filtros | Interfaz de búsqueda y filtros visible; R15 filtros adaptables. | 3 | Por confirmar | Done |
+| US16 | Filtrar historial de viajes | ET-US16-03 | Verificación de resultados | Filtros con y sin coincidencias observados; falta regresión de criterios originales. | 2 | Por confirmar | To-Review |
+| US14 | Consultar historial del conductor | ET-US14-01 | Consulta asociada al conductor | Consulta del conductor observada; falta cotejo de asociaciones. | 2 | Por confirmar | To-Review |
+| US14 | Consultar historial del conductor | ET-US14-02 | Pantalla Android | Historial del conductor con datos y estado vacío visible en Android. | 3 | Por confirmar | Done |
+| US14 | Consultar historial del conductor | ET-US14-03 | Prueba de pertenencia y datos | Resultados y estado vacío observados; falta cotejo de pertenencia. | 2 | Por confirmar | To-Review |
+| US15 | Consultar historial del vehículo | ET-US15-01 | Consulta asociada al vehículo | Consulta del vehículo observada; falta cotejo de asociaciones. | 2 | Por confirmar | To-Review |
+| US15 | Consultar historial del vehículo | ET-US15-02 | Pantalla Android | Historial del vehículo visible en Android. | 3 | Por confirmar | Done |
+| US15 | Consultar historial del vehículo | ET-US15-03 | Prueba de datos | Historial e incidencia visibles; falta caso vacío y cotejo. | 2 | Por confirmar | To-Review |
+| US36 | Consultar historial de incidencias | ET-US36-01 | Consulta autorizada | Incidencia histórica visible y restricciones REST; tres casos omitidos en R16. | 2 | Por confirmar | To-Review |
+| US36 | Consultar historial de incidencias | ET-US36-02 | Historial de incidencias en interfaz | Historial de incidencias y acceso al detalle visibles en Flutter. | 3 | Por confirmar | Done |
+| US36 | Consultar historial de incidencias | ET-US36-03 | Prueba de acceso y resultado | Acceso cruzado rechazado en casos ejecutados; faltan omitidos y escenario completo. | 2 | Por confirmar | To-Review |
+| US37 | Revisar desempeño de una operación | ET-US37-01 | Cálculo de métricas | Duración real 180 min y planificada 155 min observadas; fórmulas completas pendientes. | 3 | Por confirmar | To-Review |
+| US37 | Revisar desempeño de una operación | ET-US37-02 | Presentación Android | Bloque de desempeño con tiempos real y planificado visible. | 4 | Por confirmar | Done |
+| US37 | Revisar desempeño de una operación | ET-US37-03 | Verificación de fórmulas y datos | Coherencia de duración observada para un viaje; faltan casos límite. | 2 | Por confirmar | To-Review |
+| US38 | Consultar viajes por conductor | ET-US38-01 | Asociación y consulta | Historial y viajes por conductor observados; falta cotejo de asociaciones. | 2 | Por confirmar | To-Review |
+| US38 | Consultar viajes por conductor | ET-US38-02 | Filtro e interfaz | Opción de mostrar todos visible; falta alternancia de filtros. | 3 | Por confirmar | To-Review |
+| US38 | Consultar viajes por conductor | ET-US38-03 | Prueba de resultados | Resultados y vacío observados; falta cotejo integral. | 2 | Por confirmar | To-Review |
+| US39 | Consultar viajes por vehículo | ET-US39-01 | Asociación y consulta | Historial por vehículo observado; falta cotejo de asociaciones. | 2 | Por confirmar | To-Review |
+| US39 | Consultar viajes por vehículo | ET-US39-02 | Filtro e interfaz | Opción de mostrar todos visible; falta alternancia de filtros. | 3 | Por confirmar | To-Review |
+| US39 | Consultar viajes por vehículo | ET-US39-03 | Prueba de resultados | Resultados por vehículo observados; falta caso vacío y cotejo. | 2 | Por confirmar | To-Review |
+| US24 | Actualizar información del vehículo | ET-US24-01 | Validaciones y persistencia | Pendiente de comprobación del escenario original. | 2 | Por confirmar | To-do |
+| US24 | Actualizar información del vehículo | ET-US24-02 | Edición desde Android | Botones editar placa/capacidad visibles; falta ejecutar edición. | 2 | Por confirmar | To-Review |
+| US24 | Actualizar información del vehículo | ET-US24-03 | Comprobación de datos modificados | Pendiente de comprobación del escenario original. | 1 | Por confirmar | To-do |
+| US26 | Actualizar información del conductor | ET-US26-01 | Validaciones y persistencia | Pendiente de comprobación del escenario original. | 2 | Por confirmar | To-do |
+| US26 | Actualizar información del conductor | ET-US26-02 | Edición desde Android | Botón editar licencia visible; falta ejecutar edición. | 2 | Por confirmar | To-Review |
+| US26 | Actualizar información del conductor | ET-US26-03 | Comprobación de datos modificados | Pendiente de comprobación del escenario original. | 1 | Por confirmar | To-do |
+| US03 | Consultar perfil | ET-US03-01 | Consulta del usuario autenticado | Consulta de perfil e identidad de clientes aprobada por REST R16; perfil supervisor visible. | 2 | Por confirmar | Done |
+| US03 | Consultar perfil | ET-US03-02 | Presentación del perfil | Perfiles visibles en ambas aplicaciones R14. | 2 | Por confirmar | Done |
+| US03 | Consultar perfil | ET-US03-03 | Prueba de campos y acceso | Identidad REST y perfiles visibles; falta verificar todos los campos. | 1 | Por confirmar | To-Review |
+| US04 | Actualizar perfil | ET-US04-01 | Validación de campos y permisos | Pendiente de comprobación del escenario original. | 2 | Por confirmar | To-do |
+| US04 | Actualizar perfil | ET-US04-02 | Interfaz de edición | Campos editables y botón guardar visibles; falta probar persistencia. | 2 | Por confirmar | To-Review |
+| US04 | Actualizar perfil | ET-US04-03 | Persistencia y verificación | Pendiente de comprobación del escenario original. | 1 | Por confirmar | To-do |
+
+**Total planificado original:** 12 User Stories, 36 Story Points. **Estimación propuesta de cierre:** 80 horas para las 36 Engineering Tasks; no representa horas ejecutadas.
+
+Las actividades de cierre incluyen además historias de Sprints 1 y 2 que todavía requieren aceptación, particularmente US01 (registro), US08 (ruta asignada), US17 (programación), US18 (asignación de ruta), US40 (progreso) y US41 (eventos). Los requisitos transversales de ética, términos, internacionalización, accesibilidad y distribución se registran en la lista Control del cierre TB2, sin modificar la numeración original ni duplicar Story Points.
+
+##### 4.2.3.4. Development Evidence for Sprint Review
+
+**Incremento anterior TRK-003 (referencia histórica).** Los siguientes commits y funcionalidades fueron documentados en el reporte anterior; su existencia no demuestra que todos sus escenarios se hayan aceptado en R8.
 
 - `trakto-backend` — rama `feature/trk-003-tb2-closure`, commit `c3ed079`: filtro JWT + RBAC multi-tenant, módulo `incidents`, endpoints `/api/v1/trips/metrics`, `/api/v1/trips/{id}/progress`, `/api/v1/trips/{id}/events`, `/api/v1/iam/register-driver`, `/api/v1/iam/organizations/clients`, `/api/v1/profiles/me`, `/api/v1/routes/geocode`, `DELETE /api/v1/vehicles/{id}`, adaptador ORS/OSRM y seeder idempotente.
-- `trakto-webapp` (Android nativo transportista) — rama `feature/trk-003-carrier-app`, commits `5cab239`, `fe98902`: autenticación IAM + OkHttp interceptor, registro atómico de conductores, selector de cliente autorizado, búsqueda de lugares OSM, lienzo de ruta vial, incidencias, métricas operativas, edición de perfil propio y eliminación segura de camiones.
-- `trakto-webapp-flutter` (Flutter cliente) — rama `feature/trk-003-client-app`, commit `a83a057`: rediseño exclusivo para clientes (2 pestañas: Envíos y Perfil), autenticación JWT, filtros y caché offline, detalle con mapa OpenStreetMap (`flutter_map`), actualización manual/periódica, incidencias/eventos reales y actualización de AGP a `9.1.1`.
+- `trakto-webapp` (Android nativo transportista) — rama `feature/trk-003-carrier-app`, commits `5cab239`, `fe98902`: autenticación IAM + OkHttp interceptor, registro atómico de conductores, selector de cliente autorizado, búsqueda de lugares OSM, lienzo esquemático de coordenadas, incidencias, métricas operativas, edición de perfil propio y eliminación segura de camiones.
+- `trakto-webapp-flutter` (Flutter cliente) — rama `feature/trk-003-client-app`, commit `a83a057`: rediseño exclusivo para clientes (2 pestañas: Envíos y Perfil), autenticación JWT, filtros y código de caché local, detalle con mapa OpenStreetMap (`flutter_map`), actualización manual/periódica, consumo de incidencias y eventos y actualización de AGP a `9.1.1`.
 - `trakto-website` — rama `feature/trk-003-landing-tb2`, commit `5982781`: eliminación de puntos finales en titulares, propuesta para ambos segmentos y equipo en orden alfabético.
 
-#### 4.2.3.5. Testing Suite Evidence for Sprint Review
+**Incremento posterior R6–R9.**
 
-| Suite | Comando ejecutado | Resultado comprobado |
+| Repositorio | Rama local informada | Commit | Incremento informado |
+|---|---|---|---|
+| trakto-backend | feature/trk-005-r6-backend | `142e763` | Catálogo legal bilingüe, aceptación de términos asociada al registro y consulta. |
+| trakto-webapp | feature/trk-005-r8-map | `4aa1a667165c69ac966f60dc7059400410f81355` | MapLibre, decodificación de geometría y corrección del contrato de progreso. |
+| trakto-webapp-flutter | feature/trk-005-r4-client | `741abd28241a177afa8bb570377c1f1ba9465845` | Corrección del campo de geometría y prueba del contrato. |
+| trakto-website | feature/trk-005-r6-website | `700b50a` | Enlaces legales y documentos bilingües. |
+| trakto-report | feature/trk-005-r4-report | `fdc0ec5` | Estructura del Sprint 3 y borrador del Student Outcome TB2. |
+| trakto-backend | feature/trk-005-r9-security | `2ef1aa5` | Rechazo de JWT de cuentas inactivas o con rol u organización modificados. |
+| trakto-webapp | feature/trk-005-r8-map | `dcc1a85` | Encuadre automático de ruta, actualización de asignaciones y sustitución de UUID visibles. |
+| trakto-webapp-flutter | feature/trk-005-r4-client | `cc20ede` | Encuadre de ruta, validación de aceptación y segregación de caché por usuario, organización y servidor. |
+
+Los identificadores corresponden a los checkpoints informados por Codex; no se consideran commits publicados ni prueba de autoría individual. El backend público permanece en `c3ed0798f9152f1ee88d357c7162fe6ca37691e8`, anterior al contrato legal de R6.
+
+**Consolidación local R10–R17 (30/11/2026).** Los cuatro repositorios técnicos quedaron limpios en la rama `feature/trk-005-tb2-final`, sin push ni fusión al corte.
+
+| Repositorio | Commit local | Cambios consolidados |
 |---|---|---|
-| Backend (JUnit 5 + Spring Boot Test) | `./mvnw.cmd -B package` (JDK 25.0.5) | **17/17 PASS** (0 fallos, 0 omitidas) |
-| Backend E2E multi-rol en vivo (JAR + H2 archivo) | Script HTTP 10 pasos (auth, conductor atómico, vehículos, viaje OSRM 204.99 km, GPS, incidencia, visibilidad Andina, bloqueo 403 Pacífico, DELETE 409/204, cierre) | **10/10 PASS** (RAM local: `357–379 MB` con flags `-Xmx320m -XX:+UseSerialGC -Xss256k`) |
-| Android nativo (`trakto-webapp`) | `gradlew.bat :app:testDebugUnitTest :app:assembleDebug` | **8/8 PASS** + APK debug generado (`33.2 MB`) |
-| Flutter cliente (`trakto-webapp-flutter`) | `flutter test` + `flutter build apk --debug` | **3/3 PASS** + APK debug generado sin omitir validaciones (`155.4 MB`) |
-| Instalación en paralelo (Emulador `Pixel_7_Natura` API 33) | `adb install -r` de `pe.trako.traktoroute` y `pe.trako.traktoroute.client` | **PASS** (ambas aplicaciones coexisten y conectan al backend) |
-| Landing Page (`trakto-website`) | Auditoría de HTML/titulares/términos/recursos | **PASS** (0 puntos finales en `h1`–`h3`, 0 términos prohibidos, 0 imágenes faltantes) |
+| trakto-backend | `2b92f62` | Historial de aceptaciones por versión, contrato IAM y pruebas de integración. |
+| trakto-webapp | `8463e57` | Historiales, desempeño, sesión protegida, caché por sesión, términos y localización básica. |
+| trakto-webapp-flutter | `624895c` | Historiales, filtros, sesión protegida, caché, términos y localización básica. |
+| trakto-website | `f0ec4d4` | Landing bilingüe y términos; publicación pendiente. |
 
-#### 4.2.3.6. Execution Evidence for Sprint Review
+La corrección del refresco de Android y el formato de fechas de Flutter se registraron anteriormente en `5066370` y `940ff1b`. Los commits son locales; no se presentan como contribuciones remotas ni como despliegues.
 
-A continuación se muestran capturas reales ejecutadas sobre el emulador `Pixel_7_Natura` (API 33) conectado al backend Spring Boot en ejecución:
+##### 4.2.3.5. Testing Suite Evidence for Sprint Review
+
+La estrategia de aseguramiento de calidad distingue pruebas unitarias, verificaciones de contrato, pruebas REST y comprobaciones de interfaz. Mahmud et al. (2025) identificaron limitaciones en la adopción de pruebas automatizadas y en la cobertura de código y API de aplicaciones Android. En Trakto Route, este antecedente sustenta la necesidad de complementar las pruebas de lógica y geometría con escenarios de registro, consumo de servicios y recorridos funcionales.
+
+Amalfitano et al. (2025) estudiaron pruebas metamórficas de interfaz orientadas a fallos de autenticación en aplicaciones Android. Esta investigación refuerza la conveniencia de combinar accesos positivos con casos negativos; en el proyecto se han comprobado accesos REST y rechazo de solicitudes sin token, mientras que las pruebas existentes de acceso cruzado tienen alcance limitado y falta comprobar exhaustivamente la autorización por identificador. No se afirma haber implementado el método metamórfico específico del artículo.
+
+**Pruebas históricas TRK-003 (versiones anteriores; no equivalen a regresión de R8).**
+
+| Suite | Resultado informado |
+|---|---|
+| Backend Maven | 17/17 PASS |
+| Integración REST multirol, H2 local | 10/10 PASS; no constituye E2E móvil |
+| Android unitarias y APK | 8/8 PASS; APK debug |
+| Flutter y APK | 3/3 PASS; APK debug |
+| Instalación de ambos paquetes | PASS en Pixel_7_Natura |
+| Landing Page | Auditoría de titulares y recursos reportada PASS |
+
+**Resultados posteriores.**
+
+| Prueba | Resultado | Alcance |
+|---|---|---|
+| Backend IAM, R6 | 4/4 PASS informado | H2 local: registro con aceptación, correo duplicado, rechazo sin aceptación y consulta. |
+| Android, R8 | 12 pruebas unitarias PASS informadas | Incluye geometría y contrato; compilación e instalación reportadas. |
+| Flutter, R8 | 5/5 PASS informado | Pruebas de lógica/widget y contrato; no acreditan todo el flujo de negocio. |
+| Registro Android y Flutter, R7 | PASS limitado | Cuentas sintéticas, términos y acceso a pantalla principal contra H2 local. |
+| Consulta de términos, R7 | PASS | Versión y fecha visibles en perfiles de ambas aplicaciones. |
+| Cartografía y geometría Android, R8 | PASS limitado | Teselas OSM y polilínea de 24 puntos, con encuadre manual. |
+| Encuadre automático Android, R9 | PASS limitado | Un viaje sintético; se informó encuadre sin pulsar Fit route. |
+| Representación visual de la ruta Flutter, R9 | PASS limitado | El mismo viaje y geometría de 24 puntos visibles. |
+| Android asignación, R9 | PASS limitado | Nombre y placa visibles en una captura; otra captura presenta asignación no disponible. |
+| Flutter, R9 | 8/8 PASS informado | Incluye checkbox y caché segregada en pruebas mock; no acredita funcionamiento offline integral. |
+| Android, R9 | PASS informado | Gradle testDebugUnitTest y assembleDebug; sin recuento nuevo consignado. |
+| Backend IAM, R9 | 5/5 PASS informado | Integración H2; prueba adicional de cuenta inactiva, rol y organización informada como PASS. |
+| Accesos cruzados, R9 | PASS limitado | Prueba existente con datos semilla; falta cobertura exhaustiva por recurso. |
+| Flutter analyze, R9 | FAIL | Código de salida 1; 25 avisos informativos de deprecación, según checkpoint. |
+| Inicio de viaje desde Android, R9 | FAIL | El estado permaneció SCHEDULED; causa no determinada. |
+| Historial multiversión de términos, offline Android, internacionalización y accesibilidad | NOT_RUN / pendiente | No se aportó evidencia suficiente de aceptación integral. |
+| Flujo E2E móvil completo y 41 historias | NOT_RUN / pendiente | Los recursos y el viaje de R8 se crearon por REST local; faltan verificaciones por escenario. |
+
+**Regresión actualizada R10–R16 (30/11/2026).**
+
+| Prueba | Resultado | Alcance y limitación |
+|---|---|---|
+| R10 integración móvil | PASS limitado | Inicio y finalización Android, GPS simulado e incidencia visibles en Flutter, con datos sintéticos H2. Las transiciones se realizaron antes de instalar la corrección de refresco. |
+| R11 historiales y filtros | PASS limitado | Historiales, desempeño y filtros visibles en emulador; CRUD integral pendiente. |
+| R12 REST | 65 PASS, 2 SKIP | Aislamiento de clientes y rechazo de accesos cruzados en recursos probados. |
+| R12B sesión | PASS limitado | Recuperación tras cierre forzado en ambas apps; tarea instrumentada Android BUILD SUCCESSFUL, sin recuento instrumentado confirmado. |
+| R13 caché offline | PASS limitado | Datos almacenados visibles y reconexión en ambas apps; aislamiento entre cuentas y regresión GPS pendientes. |
+| R14A backend | 7/7 PASS | Maven, H2 aislado; migración TiDB no ejecutada. |
+| R14B Flutter | 14/14 PASS | Aceptación explícita e historial v1 observados; Android muestra diálogo pendiente de evidencia posterior a aceptación. |
+| R15–R16 backend | 20/20 PASS | Regresión completa de las pruebas automatizadas existentes, H2 independiente. |
+| R15–R16 Android | BUILD SUCCESSFUL | Pruebas unitarias y APK debug; sin recuento exacto informado. |
+| R15–R16 Flutter | 16/16 PASS | Pruebas y APK debug. |
+| R16 REST | 64 PASS, 3 SKIP, 0 FAIL | Backend local 18082; tres casos de incidencias sin registros omitidos. |
+| R15 idiomas y accesibilidad | PASS limitado | Inglés inicial, selector español y filtros adaptables observados. Traducción integral y auditoría de accesibilidad pendientes. |
+
+La compilación de ambas aplicaciones y su instalación en Pixel_7_Natura finalizaron correctamente. Las 41 historias no han sido certificadas de extremo a extremo; se mantiene trazabilidad de pruebas pendientes. El registro de regresión está en `diagnostics/TRK-005-R15-R16-20261130-045306/RESULTADOS.csv` (archivo local informado por la ejecución); auditoría REST en `TRK-005-R16-AUDITORIA-20261130-045719.csv` (archivo local informado).
+
+##### 4.2.3.6. Execution Evidence for Sprint Review
+
+El registro de cuentas sintéticas fue comprobado contra el backend local aislado en el emulador Pixel_7_Natura. Se verificó la presentación del documento legal y la consulta posterior de la aceptación. Las siguientes figuras corresponden a R7 y no al despliegue público.
+
+![Android: términos durante el registro](./assets/images/tb2-r8/android-terminos-local.png)
+
+*Nota.* Evidencia de ejecución local R7, aplicación transportista.
+
+![Android: aceptación consultada en el perfil](./assets/images/tb2-r8/android-aceptacion-local.png)
+
+*Nota.* Evidencia de ejecución local R7.
+
+![Flutter: términos durante el registro](./assets/images/tb2-r8/flutter-terminos-local.png)
+
+*Nota.* Evidencia de ejecución local R7, aplicación cliente corporativo.
+
+![Flutter: aceptación consultada en el perfil](./assets/images/tb2-r8/flutter-aceptacion-local.png)
+
+*Nota.* Evidencia de ejecución local R7.
+
+![Android: mapa y polilínea vial](./assets/images/tb2-r8/android-ruta-vial.png)
+
+*Nota.* Evidencia R8 en emulador. La ruta corresponde a un viaje sintético creado por REST en H2; el encuadre se obtuvo mediante Fit route. El checkpoint registra 24 puntos, 15,73 km y 20 min. No acredita restricciones de circulación para vehículos de carga ni una ruta optimizada matemáticamente.
+
+**Ejecución local R9 — representación de una misma ruta en los dos segmentos.**
+
+| Android (Transportista) | Flutter (Cliente) |
+|---|---|
+| <img src="./assets/images/tb2-r9/android-ruta-auto.png" alt="Ruta en Android" width="320"/> | <img src="./assets/images/tb2-r9/flutter-ruta-auto.png" alt="Ruta en Flutter" width="320"/> |
+
+*Nota.* Capturas reales del emulador aportadas en R9. El checkpoint informa encuadre automático en ambas aplicaciones; las imágenes muestran una misma ruta sintética de 24 puntos, distancia aproximada de 15,73 km y duración estimada de 20 min. El viaje está programado, con progreso de 0 %. No constituye un recorrido operativo completo ni una validación de GPS físico.
+
+![Asignación de conductor y vehículo en Android](./assets/images/tb2-r9/android-asignacion.png)
+
+*Nota.* Evidencia local de asignación con datos sintéticos; su consistencia entre diferentes viajes y estados aún requiere pruebas.
+
+**Capturas históricas TRK-003.** Las imágenes siguientes corresponden al incremento previo; el mapa original Android era esquemático y la cartografía Flutter no queda acreditada por esta serie histórica.
 
 | Aplicación Android (Transportista) | Aplicación Flutter (Cliente) |
 |---|---|
@@ -4914,23 +5066,73 @@ A continuación se muestran capturas reales ejecutadas sobre el emulador `Pixel_
 | ![Android Viajes y Métricas](./assets/images/tb2/02_android_carrier_trips.png) | ![Flutter Mis Envíos](./assets/images/tb2/05_flutter_client_shipments.png) |
 | ![Android Detalle y Mapa](./assets/images/tb2/03_android_carrier_trip_detail_map.png) | ![Flutter Mapa OSM](./assets/images/tb2/06_flutter_client_osm_map.png) |
 
-#### 4.2.3.7. Services Documentation Evidence for Sprint Review
+**Evidencia posterior R11–R15.** Capturas reales de ejecución en emulador, con datos sintéticos de los entornos H2 locales.
 
-El contrato OpenAPI 3.1 generado en vivo desde `/v3/api-docs` cuenta con **49 rutas** y **56 operaciones HTTP**, esquema de seguridad global `bearerAuth` (HTTP Bearer JWT), operaciones CRUD completas incluyendo `DELETE /api/v1/vehicles/{vehicleId}`, módulos de `IAM`, `Profiles`, `Fleet`, `Routes` (incluyendo geocodificación gratuita OSM), `Trip` (incluyendo métricas, progreso y eventos), `Tracking` e `Incidents`.
+| Historial Android | Historial Flutter |
+|---|---|
+| ![Historial del conductor](./assets/images/tb2-r17/android-conductor-historial.png) | ![Historial de viajes](./assets/images/tb2-r17/flutter-historial.png) |
+| ![Historial del vehículo](./assets/images/tb2-r17/android-vehiculo-historial.png) | ![Historial de incidencias](./assets/images/tb2-r17/flutter-incidencias.png) |
+| ![Desempeño de una operación](./assets/images/tb2-r17/android-desempeno.png) | ![Filtro sin resultados](./assets/images/tb2-r17/flutter-filtro-vacio.png) |
 
-#### 4.2.3.8. Software Deployment Evidence for Sprint Review
+*Nota.* R11: interfaces observadas, no acreditan todas las combinaciones de datos o modificaciones CRUD.
 
-- **Arquitectura de costo cero (USD 0.00 / PEN 0.00):** `Dockerfile` multi-etapa con usuario no-root (`10001`), límites de memoria para Render Free (`512 MB`), `render.yaml` listo para despliegue desde rama GitHub, perfil `cloud` configurado para **TiDB Cloud Starter** (MySQL TLS puerto `4000`) y enrutamiento gratuito OpenRouteService/OSRM + OpenStreetMap.
-- **Estado de publicación pública:** El backend existente responde en Render y utiliza la base configurada en TiDB; las verificaciones TRK-004B registraron autenticación y lecturas. Los cambios locales posteriores aún no están desplegados. Firebase App Distribution y la invitación al docente permanecen pendientes de autorización y evidencia.
+| Android sin conexión | Flutter sin conexión |
+|---|---|
+| ![Android conserva viaje](./assets/images/tb2-r17/android-offline.png) | ![Flutter muestra caché](./assets/images/tb2-r17/flutter-offline.png) |
+| ![Android reconectado](./assets/images/tb2-r17/android-reconexion.png) | ![Flutter reconectado](./assets/images/tb2-r17/flutter-reconexion.png) |
 
-#### 4.2.3.9. Team Collaboration Insights during Sprint
+*Nota.* R13: persistencia básica y reconexión; no prueba de aislamiento entre cuentas ni de escrituras offline.
 
-`[PENDIENTE DE EVIDENCIA HUMANA]` — Adjuntar captura actualizada de GitHub Contributors / Insights tras la revisión y fusión aprobada de las ramas `feature/trk-003-*` por el equipo, así como el registro verídico de evaluación del Team Leader.
+| Android: consentimiento pendiente | Flutter: historial de aceptación |
+|---|---|
+| ![Términos Android](./assets/images/tb2-r17/android-terminos-pendientes.png) | ![Términos aceptados Flutter](./assets/images/tb2-r17/flutter-terminos-aceptados.png) |
 
-**Retrospectiva del Sprint 3**
+*Nota.* R14: versión 2026-11-29-v1; Flutter muestra aceptación registrada. Se mantiene pendiente la evidencia de registro posterior a aceptación en Android y la prueba de dos versiones legales distintas.
 
-- **Lo que funcionó bien:** La separación arquitectónica en dos aplicaciones independientes sobre un mismo backend multi-tenant permitió validar con claridad las necesidades de transportistas y clientes sin mezclar permisos ni pantallas. El uso de OpenStreetMap (Nominatim + OSRM/ORS + `flutter_map`) eliminó la dependencia de APIs de pago.
-- **Oportunidades de mejora:** Completar el despliegue público en Render Free + TiDB Cloud Starter, ejecutar pruebas en teléfono físico Android con GPS en campo y culminar las entrevistas de validación grabadas con representantes reales de ambos segmentos.
+| Android en inglés | Flutter en inglés |
+|---|---|
+| ![Trips](./assets/images/tb2-r17/android-ingles.png) | ![My shipments](./assets/images/tb2-r17/flutter-ingles.png) |
+
+*Nota.* R15: inglés inicial y selector de español visibles. La traducción de algunos textos dinámicos permanece incompleta; no acredita conformidad integral de accesibilidad.
+
+##### 4.2.3.7. Services Documentation Evidence for Sprint Review
+
+La documentación pública del backend se encuentra en [Swagger UI](https://trakto-route-api.onrender.com/swagger-ui/index.html) y [OpenAPI](https://trakto-route-api.onrender.com/v3/api-docs). La verificación histórica del despliegue identificó 49 rutas y 56 operaciones y el rechazo de un GET protegido sin token. Las operaciones legales incorporadas en R6 pertenecen al contrato local posterior; se debe adjuntar el OpenAPI generado por el JAR final, indicando su versión y evitando atribuir sus endpoints a la versión pública anterior.
+
+La descripción del contrato público corresponde al despliegue anterior, no a una verificación en vivo de los endpoints legales de R6. Para el contrato se emplea OpenAPI (OpenAPI Initiative, s. f.).
+
+##### 4.2.3.8. Software Deployment Evidence for Sprint Review
+
+| Componente | Estado al corte |
+|---|---|
+| Backend público | Render Free, URL https://trakto-route-api.onrender.com; despliegue anterior verificado, commit c3ed079. |
+| Base de datos pública | TiDB Cloud, conexión TLS observada durante el despliegue anterior. No se ejecutaron migraciones R6–R17. Backup automático TiDB del 30/11/2026 confirmado; restauración no probada. La consulta de `terms_acceptances` indicó tabla inexistente; se requiere inspección del esquema antes de migrar. |
+| Backend local actualizado | Entornos H2 independientes 18081 y 18082 operativos; R14 en 18082. Regresión R16 en una tercera base H2 aislada. |
+| Android y Flutter | APK debug R15 compilados e instalados en Pixel_7_Natura, sesión local de prueba. Distribución pendiente de compatibilidad con backend público. |
+| Landing Page | Landing bilingüe en commit local f0ec4d4; publicación pendiente. |
+| Firebase App Distribution | Proyecto `trakto-route-tb2`, plan Spark. Aplicaciones Android `pe.trako.traktoroute` y `pe.trako.traktoroute.client` registradas; App Distribution habilitado para ambas y grupos Trakto Equipo y Trakto Docente creados, sin verificadores. No hay APK distribuidos ni invitación al docente. |
+
+**Preparación de Firebase App Distribution.** [Consola del proyecto](https://console.firebase.google.com/project/trakto-route-tb2/appdistribution).
+
+![Proyecto Firebase en plan Spark con dos aplicaciones](./assets/images/tb2-r9/firebase-proyecto.png)
+
+| Distribución de Transportista | Distribución de Cliente |
+|---|---|
+| ![App Distribution Transportista](./assets/images/tb2-r9/firebase-transportista.png) | ![App Distribution Cliente](./assets/images/tb2-r9/firebase-cliente.png) |
+
+![Grupos de verificadores del proyecto](./assets/images/tb2-r9/firebase-grupos.png)
+
+*Nota.* Capturas reales de la consola Firebase aportadas el 30/11/2026. Las capturas de distribución se recortaron para excluir el correo de contacto; la captura de grupos excluye la barra del navegador. Documentan únicamente preparación de la plataforma, no una versión publicada, una invitación enviada ni una instalación por un verificador.
+
+El entorno H2 de pruebas no constituye infraestructura pública. El alojamiento y la persistencia se apoyan en la documentación de Render (s. f.) y PingCAP (s. f.). Antes de distribuir los APK debe verificarse la compatibilidad del contrato y aplicar las migraciones no destructivas autorizadas. La rotación de secretos compartidos se mantiene como acción de seguridad pendiente.
+
+##### 4.2.3.9. Team Collaboration Insights during Sprint
+
+La incorporación de MapLibre Native (MapLibre, s. f.) es candidata para sustentar el aprendizaje autónomo; deberá confirmarse su diferencia respecto al material de clase y ampliar la validación del encuadre más allá del viaje y tamaño de pantalla probados en R9. La cartografía debe respetar la política de teselas de OpenStreetMap Foundation (s. f.).
+
+El desarrollo se organizó por componentes y se mantuvieron ramas locales diferenciadas para preservar el trabajo previo. Los checkpoints registran la progresión desde la autenticación y conexión remota hasta el registro con términos y la integración de MapLibre. Los resultados de R7 a R9 muestran la utilidad de contrastar las compilaciones con pruebas de interfaz y evidencias visuales, así como de conservar los fallos identificados para su corrección. Para sustentar la participación individual, deben añadirse las capturas de Insights y los registros reales de tareas y commits de cada integrante en ambas aplicaciones. Los cambios locales no publicados no acreditan participación visible en GitHub. El [tablero de seguimiento del Sprint 3](https://trello.com/b/idFGZHPj/trakto-route-sprint-3-tb2-release-review) organiza el cierre desde el 30 de noviembre de 2026; las asignaciones y la participación histórica deben contrastarse con los registros auténticos del equipo.
+
+**Balance de cierre.** La diferenciación de segmentos, las pruebas REST y las comprobaciones visuales permitieron identificar fallos de encuadre y de compatibilidad entre versiones. R16 amplió las pruebas de autorización por identificador y R13 acreditó persistencia offline básica. Quedan pendientes el flujo operativo integral, escenarios omitidos, aislamiento offline entre cuentas, regresión GPS, accesibilidad integral y validación en dispositivo físico.
 
 <div style="page-break-after: always;"></div>
 
@@ -4974,6 +5176,15 @@ Cada hallazgo registrará la tarea y pantalla afectadas, la evidencia, la heurí
 <div style="page-break-after: always;"></div>
 
 ## Conclusiones y recomendaciones
+
+
+**Balance actualizado TB2 (30/11/2026).**
+
+Trakto Route consolidó un backend compartido para los segmentos transportista y cliente corporativo. Las pruebas locales documentaron la integración de viajes, GPS simulado e incidencias, así como la consulta de historiales, filtros y desempeño. Se verificó la persistencia básica sin conexión en ambas aplicaciones, el consentimiento explícito y el historial de aceptación v1 en Flutter, junto con la presentación inicial en inglés. La regresión registró 20 pruebas backend y 16 Flutter aprobadas, compilación Android satisfactoria y una auditoría REST con 64 casos aprobados y tres omitidos. Estos resultados acreditan un incremento funcional parcial, sin equivaler a la aceptación de las 41 historias ni al despliegue público actualizado.
+
+Se recomienda completar los escenarios originales, la edición de recursos y perfiles, el aislamiento offline entre cuentas, la regresión GPS, la internacionalización y accesibilidad integrales y las pruebas de dos versiones legales. Antes de distribuir los APK, se requiere publicar los commits mediante feature → develop → main, validar la migración y rotación de secretos, verificar Render y efectuar la distribución Firebase con evidencia del docente. Se deben conservar las evidencias reales de participación, datos autorizados, validaciones con usuarios y videos finales.
+
+**Conclusiones previas conservadas.**
 
 El desarrollo de Trakto Route a lo largo de los Sprints 1, 2 y 3 consolidó una solución móvil integral de costo cero orientada a mejorar la gestión operativa y la trazabilidad de envíos de carga terrestre en el Perú. La arquitectura final atiende de forma diferenciada a los dos segmentos objetivo: la aplicación Android nativa (`trakto-webapp`) resuelve el flujo diario de las empresas transportistas (conductores, vehículos, viajes, GPS real, paradas, incidencias y métricas), mientras que la aplicación Flutter (`trakto-webapp-flutter`) ofrece a los clientes corporativos visibilidad exclusiva y segura de sus propios despachos con mapa interactivo OpenStreetMap y cronología de eventos.
 
@@ -5021,6 +5232,28 @@ El video constituye una evidencia de presentación del equipo y permite contextu
 
 
 ## Referencias bibliográficas
+
+
+### Referencias complementarias del incremento TB2
+
+Mogale, D. G., Ghadge, A., & Jena, S. K. (2025). Modelling and optimising a multi-depot vehicle routing problem for freight distribution in a retail logistics network. *Computers & Industrial Engineering, 207*, 111315. https://doi.org/10.1016/j.cie.2025.111315
+
+Zhang, Y., Guan, J., Jing, P., You, L., Zhao, F., & Ben-Akiva, M. (2026). Future freight and logistics survey: An integrated vehicle-and-shipment-tracking data collection method and a case study in the United States. *Transportation Research Part E: Logistics and Transportation Review, 205*, 104517. https://doi.org/10.1016/j.tre.2025.104517
+
+Amalfitano, D., Júnior, M., Fasolino, A. R., & Delamaro, M. (2025). A GUI-based metamorphic testing technique for detecting authentication vulnerabilities in Android mobile apps. *Journal of Systems and Software, 224*, 112364. https://doi.org/10.1016/j.jss.2025.112364
+
+Mahmud, T., Che, M., Ngu, A., & Yang, G. (2025). Why Android app testing falls short: Empirical insights from open-source projects and a practitioner survey. *Empirical Software Engineering, 30*, 163. https://doi.org/10.1007/s10664-025-10726-x
+
+MapLibre. (s. f.). *MapLibre Native*. https://maplibre.org/maplibre-native/
+
+OpenStreetMap Foundation. (s. f.). *Tile usage policy*. https://operations.osmfoundation.org/policies/tiles/
+
+OpenAPI Initiative. (s. f.). *OpenAPI specification*. https://spec.openapis.org/oas/latest.html
+
+Render. (s. f.). *Deploy for free*. https://render.com/docs/free
+
+PingCAP. (s. f.). *TiDB Cloud documentation*. https://docs.pingcap.com/tidbcloud/
+
 
 Driessen, V. (2010). *A successful Git branching model*. https://nvie.com/posts/a-successful-git-branching-model/
 

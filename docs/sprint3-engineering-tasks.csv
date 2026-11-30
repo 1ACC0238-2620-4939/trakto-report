@@ -1,0 +1,37 @@
+﻿User Story ID,User Story Title,Story Points (historia),Work-Item ID,Title,Estimation (Hours) propuesta,Assigned To,Status,Evidencia / limitación
+US13,Consultar historial de viajes,5,ET-US13-01,Consulta de viajes históricos autorizados,3,Por confirmar,To-Review,Historial y aislamiento de lista observados; faltan criterios históricos completos.
+US13,Consultar historial de viajes,,ET-US13-02,Lista de historial en cliente,4,Por confirmar,Done,Lista histórica y acceso al detalle visibles en Flutter R11.
+US13,Consultar historial de viajes,,ET-US13-03,Prueba de datos y estado vacío,2,Por confirmar,To-Review,Viaje finalizado y búsqueda vacía observados; falta cuenta sin historial.
+US16,Filtrar historial de viajes,3,ET-US16-01,Criterios de filtro del escenario original,2,Por confirmar,To-do,Pendiente de comprobación del escenario original.
+US16,Filtrar historial de viajes,,ET-US16-02,Interfaz y estado de filtros,3,Por confirmar,Done,Interfaz de búsqueda y filtros visible; R15 filtros adaptables.
+US16,Filtrar historial de viajes,,ET-US16-03,Verificación de resultados,2,Por confirmar,To-Review,Filtros con y sin coincidencias observados; falta regresión de criterios originales.
+US14,Consultar historial del conductor,3,ET-US14-01,Consulta asociada al conductor,2,Por confirmar,To-Review,Consulta del conductor observada; falta cotejo de asociaciones.
+US14,Consultar historial del conductor,,ET-US14-02,Pantalla Android,3,Por confirmar,Done,Historial del conductor con datos y estado vacío visible en Android.
+US14,Consultar historial del conductor,,ET-US14-03,Prueba de pertenencia y datos,2,Por confirmar,To-Review,Resultados y estado vacío observados; falta cotejo de pertenencia.
+US15,Consultar historial del vehículo,3,ET-US15-01,Consulta asociada al vehículo,2,Por confirmar,To-Review,Consulta del vehículo observada; falta cotejo de asociaciones.
+US15,Consultar historial del vehículo,,ET-US15-02,Pantalla Android,3,Por confirmar,Done,Historial del vehículo visible en Android.
+US15,Consultar historial del vehículo,,ET-US15-03,Prueba de datos,2,Por confirmar,To-Review,Historial e incidencia visibles; falta caso vacío y cotejo.
+US36,Consultar historial de incidencias,3,ET-US36-01,Consulta autorizada,2,Por confirmar,To-Review,Incidencia histórica visible y restricciones REST; tres casos omitidos en R16.
+US36,Consultar historial de incidencias,,ET-US36-02,Historial de incidencias en interfaz,3,Por confirmar,Done,Historial de incidencias y acceso al detalle visibles en Flutter.
+US36,Consultar historial de incidencias,,ET-US36-03,Prueba de acceso y resultado,2,Por confirmar,To-Review,Acceso cruzado rechazado en casos ejecutados; faltan omitidos y escenario completo.
+US37,Revisar desempeño de una operación,5,ET-US37-01,Cálculo de métricas,3,Por confirmar,To-Review,Duración real 180 min y planificada 155 min observadas; fórmulas completas pendientes.
+US37,Revisar desempeño de una operación,,ET-US37-02,Presentación Android,4,Por confirmar,Done,Bloque de desempeño con tiempos real y planificado visible.
+US37,Revisar desempeño de una operación,,ET-US37-03,Verificación de fórmulas y datos,2,Por confirmar,To-Review,Coherencia de duración observada para un viaje; faltan casos límite.
+US38,Consultar viajes por conductor,3,ET-US38-01,Asociación y consulta,2,Por confirmar,To-Review,Historial y viajes por conductor observados; falta cotejo de asociaciones.
+US38,Consultar viajes por conductor,,ET-US38-02,Filtro e interfaz,3,Por confirmar,To-Review,Opción de mostrar todos visible; falta alternancia de filtros.
+US38,Consultar viajes por conductor,,ET-US38-03,Prueba de resultados,2,Por confirmar,To-Review,Resultados y vacío observados; falta cotejo integral.
+US39,Consultar viajes por vehículo,3,ET-US39-01,Asociación y consulta,2,Por confirmar,To-Review,Historial por vehículo observado; falta cotejo de asociaciones.
+US39,Consultar viajes por vehículo,,ET-US39-02,Filtro e interfaz,3,Por confirmar,To-Review,Opción de mostrar todos visible; falta alternancia de filtros.
+US39,Consultar viajes por vehículo,,ET-US39-03,Prueba de resultados,2,Por confirmar,To-Review,Resultados por vehículo observados; falta caso vacío y cotejo.
+US24,Actualizar información del vehículo,2,ET-US24-01,Validaciones y persistencia,2,Por confirmar,To-do,Pendiente de comprobación del escenario original.
+US24,Actualizar información del vehículo,,ET-US24-02,Edición desde Android,2,Por confirmar,To-Review,Botones editar placa/capacidad visibles; falta ejecutar edición.
+US24,Actualizar información del vehículo,,ET-US24-03,Comprobación de datos modificados,1,Por confirmar,To-do,Pendiente de comprobación del escenario original.
+US26,Actualizar información del conductor,2,ET-US26-01,Validaciones y persistencia,2,Por confirmar,To-do,Pendiente de comprobación del escenario original.
+US26,Actualizar información del conductor,,ET-US26-02,Edición desde Android,2,Por confirmar,To-Review,Botón editar licencia visible; falta ejecutar edición.
+US26,Actualizar información del conductor,,ET-US26-03,Comprobación de datos modificados,1,Por confirmar,To-do,Pendiente de comprobación del escenario original.
+US03,Consultar perfil,2,ET-US03-01,Consulta del usuario autenticado,2,Por confirmar,Done,Consulta de perfil e identidad de clientes aprobada por REST R16; perfil supervisor visible.
+US03,Consultar perfil,,ET-US03-02,Presentación del perfil,2,Por confirmar,Done,Perfiles visibles en ambas aplicaciones R14.
+US03,Consultar perfil,,ET-US03-03,Prueba de campos y acceso,1,Por confirmar,To-Review,Identidad REST y perfiles visibles; falta verificar todos los campos.
+US04,Actualizar perfil,2,ET-US04-01,Validación de campos y permisos,2,Por confirmar,To-do,Pendiente de comprobación del escenario original.
+US04,Actualizar perfil,,ET-US04-02,Interfaz de edición,2,Por confirmar,To-Review,Campos editables y botón guardar visibles; falta probar persistencia.
+US04,Actualizar perfil,,ET-US04-03,Persistencia y verificación,1,Por confirmar,To-do,Pendiente de comprobación del escenario original.
