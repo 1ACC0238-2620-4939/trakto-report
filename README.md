@@ -66,6 +66,8 @@
 | AV1 | 20/09/2026 | Fecha | Creación del informe. Inclusión de la presentación de la startup y del producto, Lean UX, análisis de competidores, entrevistas, Needfinding y Requirements Specification hasta Product Backlog. |
 | AV2 | 10/11/2026 | Equipo Trakto | Actualización de artefactos previos, documentación del Sprint 2, evidencias de implementación y pruebas, validación inicial de la aplicación y preparación de videos y despliegue requeridos para AV2. |
 
+<div style="page-break-after: always;"></div>
+
 <h2 align="center">Project Report Collaboration Insights</h2>
 
 ![Project Report Collaboration Insights AV1](./assets/images/shared/report_av1.png)
@@ -4989,6 +4991,9 @@ El contrato OpenAPI publicado en Render documenta las operaciones que conectan l
 | Consultar el seguimiento | `GET /api/v1/trackings/trips/{tripId}/last-position` y `GET /api/v1/trackings/trips/{tripId}/stops` | Permiten consultar la última posición y las paradas de un viaje específico. |
 | Finalizar y recuperar el viaje | `PATCH /api/v1/trips/{tripId}/complete` y `GET /api/v1/trips/status/{status}` | El primero registra el cierre. El segundo permite recuperar viajes por estado para consultar los finalizados. |
 
+<div style="page-break-after: always;"></div>
+
+
 ![Backend](assets/images/chapter4/sprint-3-app-backend.png)
 
 **Backend desplegado :** [Swagger UI en Render](https://trakto-backend.onrender.com/swagger-ui/index.html)
@@ -5004,13 +5009,19 @@ El contrato OpenAPI publicado en Render documenta las operaciones que conectan l
 | Aplicación móvil | Firebase App Distribution | [Acceder a la versión de prueba](https://appdistribution.firebase.google.com/testerapps/1:648163988971:android:99f9f17a07a3c1712a75ae/releases/68ibg1pfespqo?utm_source=firebase-console) |
 | Landing Page | GitHub Pages | [Visitar Trakto Route](https://1acc0238-2620-4939.github.io/trakto-website/) |
 
+<div style="page-break-after: always;"></div>
+
 **Aplicación móvil en Firebase App Distribution**
 
 ![Trakto Route - Versión publicada en Firebase App Distribution](assets/images/chapter4/sprint-3-firebase-android.png)
 
+<div style="page-break-after: always;"></div>
+
 **Landing Page en GitHub Pages**
 
 ![Trakto Route - Landing Page publicada en GitHub Pages](assets/images/chapter4/sprint-3-landing-page.png)
+
+<div style="page-break-after: always;"></div>
 
 **Backend en Render**
 
@@ -5103,12 +5114,12 @@ En esta presentación se explica la problemática identificada en las empresas t
 
 Esta primera versión del video permite comunicar el propósito de Trakto Route, sus segmentos objetivo y las funcionalidades planteadas como parte de la solución.
 
-**Video About the Product – Versión 1**
+**Video About the Product – Versión 2**
 
 
-![Video About the Product - Versión 1](./assets/images/shared/video-about-product-v1.png)
+![Video About the Product - Versión 2](./assets/images/shared/video-about-product-v2.png)
 
-**Ver Video About the Product V1 :**[Ver Video About the Product V1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202019498_upc_edu_pe/IQC4YI6_nrluTJKaS6RV-7k8AbczxwXCDMEVu0t8hJeSHdY?e=dWYiLs)
+**Ver Video About the Product V2 :**[Ver Video About the Product V2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202019498_upc_edu_pe/IQBln35PowWpSrP5hbiEb9MDAeennFiDa8z0MDZvcs-CekY?e=uakDUJ)
 
 <div style="page-break-after: always;"></div>
 
