@@ -87,6 +87,11 @@
 
 <div style="page-break-after: always;"></div>
 
+![Project Report Collaboration Insights AV2](./assets/images/shared/report_tb2.png)
+
+**TB2.** En el **Sprint 3** se completó la integración de la aplicación **Android** de **Trakto Route**, desarrollada con Kotlin y Jetpack Compose, con el backend de Spring Boot. A través de la API REST, la aplicación consulta los perfiles, conductores y vehículos registrados en **TiDB Cloud**. Desde Android, el supervisor puede seleccionar un conductor y un vehículo, programar el viaje, visualizar su ruta en el mapa y consultar su última posición y sus paradas. Al finalizar el recorrido, el viaje queda disponible en el historial. El backend se desplegó en **Render**, la versión de prueba de Android se distribuyó mediante **Firebase App Distribution** y la Landing Page se publicó en **GitHub Pages**.
+
+<div style="page-break-after: always;"></div>
 
 ## Contenido
 
@@ -239,6 +244,16 @@
             - [4.2.2.7. Services Documentation Evidence for Sprint Review](#4227-services-documentation-evidence-for-sprint-review)
             - [4.2.2.8. Software Deployment Evidence for Sprint Review](#4228-software-deployment-evidence-for-sprint-review)
             - [4.2.2.9. Team Collaboration Insights during Sprint](#4229-team-collaboration-insights-during-sprint)
+        - [4.2.3. Sprint 3](#423-sprint-3)
+            - [4.2.3.1. Sprint Planning 3](#4231-sprint-planning-3)
+            - [4.2.3.2. Aspect Leaders and Collaborators](#4232-aspect-leaders-and-collaborators)
+            - [4.2.3.3. Sprint Backlog 3](#4233-sprint-backlog-3)
+            - [4.2.3.4. Development Evidence for Sprint Review](#4234-development-evidence-for-sprint-review)
+            - [4.2.3.5. Testing Suite Evidence for Sprint Review](#4235-testing-suite-evidence-for-sprint-review)
+            - [4.2.3.6. Execution Evidence for Sprint Review](#4236-execution-evidence-for-sprint-review)
+            - [4.2.3.7. Services Documentation Evidence for Sprint Review](#4237-services-documentation-evidence-for-sprint-review)
+            - [4.2.3.8. Software Deployment Evidence for Sprint Review](#4238-software-deployment-evidence-for-sprint-review)
+            - [4.2.3.9. Team Collaboration Insights during Sprint](#4239-team-collaboration-insights-during-sprint)
     - [4.3. Validation Interviews](#43-validation-interviews)
         - [4.3.1. Diseño de Entrevistas](#431-diseño-de-entrevistas)
         - [4.3.3. Evaluaciones según heurísticas](#433-evaluaciones-según-heurísticas)
@@ -3940,7 +3955,7 @@ La estrategia de SEO del Landing Page tiene como finalidad describir claramente 
 | Author | Trakto | Identificar al equipo responsable del producto |
 | Robots | index, follow | Permitir indexación cuando el Landing Page sea publicado |
 | Viewport | width=device-width, initial-scale=1.0 | Facilitar comportamiento responsive |
-| Canonical | URL pública del Landing Page | Identificar la URL principal una vez desplegado |
+| Canonical | [Landing Page de Trakto Route](https://1acc0238-2620-4939.github.io/trakto-website/) | Identificar la URL principal del sitio. |
 | Open Graph Title | Trakto Route – Gestión y trazabilidad del transporte de carga | Presentación al compartir el contenido |
 | Open Graph Description | Centraliza viajes, flota e incidencias y consulta el progreso de tus operaciones de transporte. | Resumen para social sharing |
 
@@ -3976,7 +3991,7 @@ El fragmento propuesto para el Landing Page es el siguiente:
 
     <link
         rel="canonical"
-        href="[URL pública pendiente del Landing Page]"
+        href="https://1acc0238-2620-4939.github.io/trakto-website/"
     >
 
     <meta
@@ -3993,7 +4008,7 @@ El fragmento propuesto para el Landing Page es el siguiente:
 
     <meta
         property="og:url"
-        content="[URL pública pendiente del Landing Page]"
+        content="https://1acc0238-2620-4939.github.io/trakto-website/"
     >
 
     <meta
@@ -4342,7 +4357,10 @@ La siguiente tabla identifica las herramientas utilizadas durante el ciclo de vi
 | Backend Framework | Spring Boot | Implementación de la REST API y las operaciones del negocio. | https://spring.io/projects/spring-boot |
 | Mobile Development | Android Studio | Desarrollo, compilación y ejecución de la aplicación Android. | https://developer.android.com/studio |
 | Mobile Programming | Kotlin | Lenguaje utilizado para desarrollar la aplicación Android. | https://kotlinlang.org/ |
-| Software Deployment | Railway | Despliegue del Landing Page y los RESTful Web Services. | https://railway.com/ |
+| Software Deployment | GitHub Pages | Publicación de la Landing Page. | [Visitar Trakto Route](https://1acc0238-2620-4939.github.io/trakto-website/) |
+| Software Deployment | Render | Despliegue del backend Spring Boot. | [Consultar Swagger UI](https://trakto-backend.onrender.com/swagger-ui/index.html) |
+| Database Hosting | TiDB Cloud | Alojamiento de la base de datos compatible con MySQL. | [Consola de TiDB Cloud](https://tidbcloud.com/tidbs?orgId=1372813089209396544) |
+| Mobile Distribution | Firebase App Distribution | Distribución de la versión de prueba de Android. | [Acceder a la versión de prueba](https://appdistribution.firebase.google.com/testerapps/1:648163988971:android:99f9f17a07a3c1712a75ae/releases/68ibg1pfespqo?utm_source=firebase-console) |
 
 
 **Product Backlog:** [Tablero de Trakto Route en Trello](https://trello.com/invite/b/6a9f35b637f25ac414075cf7/ATTIf84a9d213de599cd378224b9c2fa3fe4F4197A6F/mi-tablero-de-trello)
@@ -4400,21 +4418,22 @@ El código utiliza nombres descriptivos en inglés y formato consistente, aplica
 
 #### 4.1.4. Software Deployment Configuration
 
-El Landing Page y el backend se despliegan en Railway. La aplicación Android se distribuye mediante un APK firmado.
+La Landing Page se publica en GitHub Pages y el backend se despliega en Render con la base de datos en TiDB Cloud. El APK firmado se distribuye mediante Firebase App Distribution.
 
 | Producto | Procedimiento |
 |---|---|
-| Landing Page | Conectar el repositorio a Railway, configurar el servidor de archivos estáticos y su comando de inicio, generar el dominio público y comprobar la navegación. |
-| Backend | Conectar el repositorio a Railway, configurar la compilación y ejecución de Spring Boot, las variables de conexión a MySQL y el puerto del servicio. Comprobar los endpoints desplegados. |
-| Aplicación Android | Configurar la URL HTTPS del backend, generar el APK firmado en Android Studio e instalarlo en un dispositivo para comprobar los principales flujos. |
+| Landing Page | Publicar los archivos estáticos del repositorio en GitHub Pages y comprobar la navegación del sitio. |
+| Backend | Conectar el repositorio a Render y configurar la compilación, el puerto y las variables de conexión a TiDB Cloud. Consultar la API desplegada en Swagger UI. |
+| Aplicación Android | Configurar la URL HTTPS del backend, generar el APK firmado en Android Studio y distribuirlo a los evaluadores con Firebase App Distribution. |
 
 Las credenciales se configuran mediante variables de entorno. Los comandos y requisitos exactos se documentan en el README de cada repositorio.
 
-- **Landing Page:** [Sitio desplegado](URL_LANDING).
-- **Backend:** [REST API desplegada](URL_BACKEND).
-- **Aplicación Android:** [APK de la entrega](URL_APK).
+- **Landing Page:** [Sitio desplegado](https://1acc0238-2620-4939.github.io/trakto-website/).
+- **Backend:** [Swagger UI en Render](https://trakto-backend.onrender.com/swagger-ui/index.html).
+- **Base de datos:** [Consola de TiDB Cloud](https://tidbcloud.com/tidbs?orgId=1372813089209396544).
+- **Aplicación Android:** [Versión de prueba en Firebase App Distribution](https://appdistribution.firebase.google.com/testerapps/1:648163988971:android:99f9f17a07a3c1712a75ae/releases/68ibg1pfespqo?utm_source=firebase-console).
 
-El Deployment Diagram C4 muestra el navegador, el dispositivo Android, los servicios en Railway, MySQL y Google Maps.
+El Deployment Diagram C4 muestra el navegador, el dispositivo Android, los servicios del backend, la base de datos y Google Maps.
 
 ![Trakto Route - Deployment Diagram](assets/images/chapter4/trakto-route-deployment-diagram.png)
 
@@ -4574,7 +4593,7 @@ Estos servicios se desarrollaron de forma independiente a la interfaz Android. S
 | Conductores — Consultar listado | GET | `/api/v1/drivers`. Sin cuerpo de solicitud. | Lista de conductores registrados. |
 | Vehículos — Consultar listado | GET | `/api/v1/vehicles`. Sin cuerpo de solicitud. | Lista de vehículos registrados. |
 
-**Swagger UI del backend :** [Swagger UI del backend](https://backend-production-8735.up.railway.app/swagger-ui/index.html).
+**Swagger UI del backend :** [Swagger UI actual en Render](https://trakto-backend.onrender.com/swagger-ui/index.html).
 
 ![Trakto Route - Documentación de servicios del Sprint 1](assets/images/chapter4/sprint-1-swagger.png)
 
@@ -4588,7 +4607,7 @@ La aplicación Android se ejecutó en un emulador desde Android Studio para pres
 
 | Componente | Estado al cierre del Sprint 1 | Enlace |
 |---|---|---|
-| Backend | Desplegado en Railway, con aproximadamente un 70 % de avance. Integración de APIs de Google pendiente. | [Backend](https://backend-production-8735.up.railway.app/swagger-ui/index.html) |
+| Backend | Desplegado en Railway, con aproximadamente un 70 % de avance. Integración de APIs de Google pendiente. | [Despliegue actual en Render](https://trakto-backend.onrender.com/swagger-ui/index.html) |
 | Aplicación Android | Interfaz y navegación ejecutadas en un emulador, con datos de ejemplo. Lógica e integración con el backend pendientes. | **Emulador** |
 
 **Backend desplegados**
@@ -4790,7 +4809,7 @@ Los servicios REST de Trakto Route se documentan mediante OpenAPI y se consultan
 
 <div style="page-break-after: always;"></div>
 
-**Swagger UI de Trakto Route** : [Swagger UI de Trakto Route](https://backend-production-8735.up.railway.app/swagger-ui/index.html).
+**Swagger UI de Trakto Route** : [Swagger UI actual en Render](https://trakto-backend.onrender.com/swagger-ui/index.html).
 
 ![Trakto Route - Documentación OpenAPI de los servicios](assets/images/chapter4/sprint-2-openapi.png)
 
@@ -4979,7 +4998,7 @@ El contrato OpenAPI publicado en Render documenta las operaciones que conectan l
 
 ![Backend](assets/images/chapter4/sprint-3-app-backend.png)
 
-**Backend desplegado :** [Swagger UI en Render](https://trakto-backend.onrender.com/swagger-ui/index.html#/)
+**Backend desplegado :** [Swagger UI en Render](https://trakto-backend.onrender.com/swagger-ui/index.html)
 
 <div style="page-break-after: always;"></div>
 
@@ -5155,8 +5174,10 @@ JetBrains. (s. f.). *Kotlin coding conventions*. https://kotlinlang.org/docs/cod
 | Spring Boot | Implementación de los RESTful Web Services. | [Spring Boot](https://spring.io/projects/spring-boot) |
 | Android Studio | Desarrollo y ejecución de la aplicación Android. | [Android Studio](https://developer.android.com/studio) |
 | Kotlin | Lenguaje de programación de la aplicación Android. | [Kotlin](https://kotlinlang.org/) |
-| MySQL | Persistencia central de los datos del sistema. | [MySQL](https://www.mysql.com/) |
-| Railway | Despliegue del Landing Page y backend. | [Railway](https://railway.com/) |
+| TiDB Cloud | Persistencia central compatible con MySQL. | [Consola de la base de datos](https://tidbcloud.com/tidbs?orgId=1372813089209396544) |
+| GitHub Pages | Publicación de la Landing Page. | [Visitar Trakto Route](https://1acc0238-2620-4939.github.io/trakto-website/) |
+| Render | Despliegue del backend Spring Boot. | [Consultar Swagger UI](https://trakto-backend.onrender.com/swagger-ui/index.html) |
+| Firebase App Distribution | Distribución de la aplicación Android. | [Acceder a la versión de prueba](https://appdistribution.firebase.google.com/testerapps/1:648163988971:android:99f9f17a07a3c1712a75ae/releases/68ibg1pfespqo?utm_source=firebase-console) |
 | Microsoft Stream / OneDrive | Alojamiento y consulta de videos de entrevistas y demostraciones. | [Demostración del prototipo](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202019498_upc_edu_pe/IQDz1xsdKdncT7IZwYQYkurNAcopYM6Z85fVXp6svpAwkpw?e=qOW1e6&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 
 <div style="page-break-after: always;"></div>
