@@ -5008,21 +5008,24 @@ El contrato OpenAPI publicado en Render documenta las operaciones que conectan l
 
 ##### 4.2.3.9. Team Collaboration Insights during Sprint
 
-Alexander Piero Fernandez Garfias fue el único responsable de la implementación técnica del Sprint 3. Su contribución abarca el flujo de acceso en Flutter, la lógica operativa de Android, los servicios Spring Boot, la persistencia en MySQL, las pruebas y la preparación de las compilaciones. En **Report**, Alexander consolidó la sección y los otros cuatro integrantes participaron en la documentación.
+Durante el Sprint 2, el equipo coordinó las actividades mediante Discord y registró los cambios de la aplicación, backend, Landing Page e informe en GitHub. Trello permitió organizar las tareas y dar seguimiento a su avance.
 
-| Integrante | Contribución al Sprint 3 |
-|---|---|
-| Alexander Piero Fernandez Garfias | Flutter, Android, backend, integración, pruebas, despliegue y Report. |
-| Cesar Alejandro Linares Bernable | Report |
-| Jeferson Renzo Aguilar Aguayo | Report |
-| Jose Raul Chirito Torres | Report |
-| Jean Franck Loa Rojas | Report |
+**Contribuciones en la aplicación**
 
-[Contribuciones de Flutter](URL_INSIGHTS_FLUTTER) · [Contribuciones de Android](URL_INSIGHTS_ANDROID) · [Contribuciones del backend](URL_INSIGHTS_BACKEND) · [Contribuciones de Report](URL_INSIGHTS_REPORT)
+![Trakto Route - Contribuciones en la aplicación](assets/images/chapter4/sprint-3-app-contributors.png)
 
-![Trakto Route - Contribuciones de desarrollo del Sprint 3](assets/images/chapter4/sprint-3-desarrollo-contribuciones.png)
+<div style="page-break-after: always;"></div>
 
-![Trakto Route - Contribuciones al Report del Sprint 3](assets/images/chapter4/sprint-3-report-contribuciones.png)
+**Contribuciones en el backend**
+
+![Trakto Route - Contribuciones en el backend](assets/images/chapter4/sprint-3-backend-contributors.png)
+
+<div style="page-break-after: always;"></div>
+
+**Contribuciones en la Landing Page**
+
+![Trakto Route - Contribuciones en la Landing Page](assets/images/chapter4/sprint-3-landing-contributors.png)
+
 
 <div style="page-break-after: always;"></div>
 
