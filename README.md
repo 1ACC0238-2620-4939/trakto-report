@@ -4859,7 +4859,7 @@ Durante el Sprint 2, el equipo coordinó las actividades mediante Discord y regi
 
 <div style="page-break-after: always;"></div>
 
-#### 4.2.3. Sprint 3
+## 4.2.3. Sprint 3
 
 En el Sprint 3 se completó el desarrollo de **Trakto Route**. La aplicación **Flutter** se encarga del inicio de sesión y de la creación del perfil. La aplicación **Android**, desarrollada con Kotlin y Jetpack Compose, concentra la operación de transporte. Desde ella, el supervisor puede actualizar la flota, asignar un conductor y un vehículo, consultar la ruta en el mapa y revisar el viaje una vez finalizado.
 
@@ -4941,23 +4941,16 @@ Alexander Piero Fernandez Garfias realizó el desarrollo de Flutter, Android y b
 
 ##### 4.2.3.5. Testing Suite Evidence for Sprint Review
 
-La revisión comienza con una cuenta de prueba en Flutter. En Android se utiliza el perfil de esa cuenta y se sigue un mismo viaje para contrastar lo que muestra cada pantalla con los datos del backend.
+Los cuatro casos funcionales del Sprint 3 comprueban que Android muestra los datos del viaje, del chofer y del vehículo registrados en el backend.
 
 | Caso | Acción de prueba | Resultado esperado |
 |---|---|---|
-| CP01 · Acceso en Flutter | Intentar iniciar sesión con una contraseña incorrecta y repetir con credenciales válidas. | Flutter informa del primer intento fallido y permite continuar en el segundo. |
-| CP02 · Perfil entre aplicaciones | Crear el perfil en Flutter, consultarlo en Android, cambiar un apellido y volver a abrir la ficha. | Se recupera el mismo perfil y se muestra el apellido actualizado. |
-| CP03 · Flota | Cambiar la capacidad del vehículo y la licencia del conductor. Salir de cada ficha y consultarla de nuevo. | Cada ficha conserva el valor actualizado y corresponde al registro seleccionado. |
-| CP04 · Ruta en el mapa | Programar un viaje con dos direcciones conocidas y abrir el detalle en Android. | Los puntos de origen y destino coinciden con la selección. El mapa dibuja el recorrido y el detalle muestra distancia y duración estimada. |
-| CP05 · Seguimiento | Iniciar el viaje de prueba, registrar posiciones y consultar una parada del recorrido. | La última posición y la parada pertenecen al mismo viaje que aparece en pantalla. |
-| CP06 · Historial | Finalizar el viaje y buscarlo por conductor y por vehículo. Repetir la consulta con un filtro sin coincidencias. | El viaje aparece en ambas búsquedas y la aplicación muestra un estado vacío para el último filtro. |
-| CP07 · Resumen de operación | Consultar el viaje finalizado y revisar sus horarios, paradas e incidencias registradas. | El resumen pertenece al viaje seleccionado y permite comparar su ejecución con la planificación. |
+| CP01 · Ver viaje | Abrir el detalle de un viaje registrado. | El origen, el destino y el estado coinciden con los del viaje seleccionado. |
+| CP02 · Conexión con el backend | Abrir la lista de viajes en Android y comparar un registro con la respuesta de `GET /api/v1/trips` en Render. | El viaje aparece en la aplicación con el mismo origen, destino y estado que devuelve la API. |
+| CP03 · Consultar chofer | Seleccionar un chofer en la sección de flota. | La ficha muestra el nombre y el número de licencia del chofer seleccionado. |
+| CP04 · Consultar vehículo | Seleccionar un vehículo por su placa en la sección de flota. | La ficha muestra la placa seleccionada, la capacidad y el estado registrados para ese vehículo. |
 
-La suite Android descrita en el Sprint 2 aporta cinco pruebas unitarias y dos instrumentadas como base de regresión. Los resultados de la corrida final y el registro de los casos funcionales tienen espacios independientes.
-
-[Resultado de la suite automatizada](URL_RESULTADO_SUITE_ANDROID) · [Registro de pruebas funcionales del Sprint 3](URL_REGISTRO_PRUEBAS_SPRINT_3)
-
-![Trakto Route - Resultado de la suite automatizada del Sprint 3](assets/images/chapter4/sprint-3-suite-android.png)
+**Consultar la API en Swagger UI** [Consultar la API en Swagger UI](https://trakto-backend.onrender.com/swagger-ui/index.html) 
 
 <div style="page-break-after: always;"></div>
 
