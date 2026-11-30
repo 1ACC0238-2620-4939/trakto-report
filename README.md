@@ -4852,20 +4852,20 @@ Ambas aplicaciones trabajan con el mismo backend de Spring Boot, desplegado en *
 
 | Campo | Detalle |
 |---|---|
-| Sprint # | Sprint 3 — Trabajo Final |
-| Date / Time | [FECHA DE PLANIFICACIÓN] · [HORA DE LIMA] |
-| Location | Discord |
+| Sprint # | Sprint 3 |
+| Date | Lunes 16/11/2026 |
+| Time | 2:00 p. m. (hora de Lima) |
+| Location | Reunión virtual por Discord |
 | Prepared By | Alexander Piero Fernandez Garfias |
-| Attendees | Alexander Piero Fernandez Garfias, Cesar Alejandro Linares Bernable, Jeferson Renzo Aguilar Aguayo, Jose Raul Chirito Torres y Jean Franck Loa Rojas |
-| Sprint 2 Review Summary | Android ya contaba con pantallas de viajes, flota y seguimiento. El backend incorporaba servicios de rutas. Quedaba por completar su integración en el mapa de Android y demostrar el recorrido con datos del servidor desplegado. |
-| Sprint 2 Retrospective Summary | Para la revisión final se acordó seguir un mismo viaje desde su programación hasta su aparición en el historial. Usar el mismo perfil, vehículo y conductor permite comprobar la relación entre las pantallas de ambas aplicaciones. |
-| Sprint Goal | Crear un perfil en Flutter, recuperarlo desde Android y completar un viaje con flota asignada, ruta visible, seguimiento e historial a través del backend de Render. |
-| User Stories seleccionadas | US03, US04, US13, US14, US15, US16, US24, US26, US36, US37, US38 y US39, según la sección 2.4.3 del Product Backlog. |
-| Technical Stories relacionadas | TS04, servicios para el historial operativo. También se retomó S2-T13, visualización de rutas en el mapa de Android. |
-| Sum of Story Points | 36 puntos planificados. Perfil aporta 4, actualización de flota aporta 4 e historial operativo aporta 28. |
-| Sprint Velocity | [PUNTOS ACEPTADOS EN LA SPRINT REVIEW] |
-| Inicio y fin del sprint | [FECHA DE INICIO] – [FECHA DE CIERRE] |
-| Sprint Review Meeting | [FECHA DE REVISIÓN] · [HORA DE LIMA] · Discord |
+| Attendees | Alexander Fernandez, Cesar Linares, Jeferson Aguilar, Jose Chirito y Jean Loa |
+| Sprint 2 Review Summary | Android ya contaba con pantallas de viajes, flota y seguimiento. Quedaba pendiente mostrar la ruta en el mapa con datos del backend. |
+| Sprint 2 Retrospective Summary | Se acordó usar un mismo viaje para probar la asignación de flota, el seguimiento y la consulta del historial. |
+| Sprint Goal | Completar en Android el recorrido de un viaje, desde la asignación del conductor y del vehículo hasta su cierre, con la ruta visible en el mapa y los datos guardados en el backend de Render. |
+| User Stories seleccionadas | US03, US04, US13, US14, US15, US16, US24, US26, US36, US37, US38 y US39. |
+| Sum of Story Points | 36 puntos planificados. |
+| Sprint Velocity | 36 puntos completados. |
+| Inicio y fin del sprint | Del lunes 16/11/2026 al domingo 29/11/2026. |
+| Sprint Review Meeting | Domingo 29/11/2026, 3:00 p. m. (hora de Lima), por Discord. |
 
 <div style="page-break-after: always;"></div>
 
@@ -4883,37 +4883,40 @@ Alexander Piero Fernandez Garfias realizó el desarrollo de Flutter, Android y b
 
 <div style="page-break-after: always;"></div>
 
-##### 4.2.3.1. Sprint Planning 3
+##### 4.2.3.1. Sprint Backlog 3
 
-| Campo | Detalle |
-|---|---|
-| Sprint # | Sprint 3 |
-| Date | Lunes 16/11/2026 |
-| Time | 2:00 p. m. (hora de Lima) |
-| Location | Reunión virtual por Discord |
-| Prepared By | Alexander Piero Fernandez Garfias |
-| Attendees | Alexander Fernandez, Cesar Linares, Jeferson Aguilar, Jose Chirito y Jean Loa |
-| Sprint 2 Review Summary | Android ya contaba con pantallas de viajes, flota y seguimiento. Quedaba pendiente mostrar la ruta en el mapa con datos del backend. |
-| Sprint 2 Retrospective Summary | Se acordó usar un mismo viaje para probar la asignación de flota, el seguimiento y la consulta del historial. |
-| Sprint Goal | Completar en Android el recorrido de un viaje, desde la asignación del conductor y del vehículo hasta su cierre, con la ruta visible en el mapa y los datos guardados en el backend de Render. |
-| User Stories seleccionadas | US03, US04, US13, US14, US15, US16, US24, US26, US36, US37, US38 y US39. |
-| Sum of Story Points | 36 puntos planificados. |
-| Sprint Velocity | 36 puntos completados. |
-| Inicio y fin del sprint | Del lunes 16/11/2026 al domingo 29/11/2026. |
-| Sprint Review Meeting | Domingo 29/11/2026, 3:00 p. m. (hora de Lima), por Discord. |
+![Trakto Route - Sprint Backlog 3](assets/images/chapter4/sprint-3-trello.png)
+
+**Tablero público del Sprint 2 :**[Tablero público del Sprint 2](https://trello.com/invite/b/6b0cfe813c5f6855c34e6f5f/ATTIa5fc70b65dbf0fd65242f41c9a118c37FD4639C8/trakto-route-sprint-backlog-3)
 
 
 <div style="page-break-after: always;"></div>
 
 ##### 4.2.3.4. Development Evidence for Sprint Review
 
-| Componente | Cambio del Sprint 3 | Evidencia de desarrollo |
-|---|---|---|
-| Flutter | Se completaron las pantallas de inicio de sesión y creación del perfil. El alta asocia los nombres y apellidos con la referencia del usuario. | [Commits de Flutter](URL_COMMITS_FLUTTER) |
-| Android · Perfil y flota | Se conectaron las fichas de perfil, vehículo y conductor con la API. Las pantallas de edición recuperan los datos guardados por el backend. | [Commits de perfil y flota](URL_COMMITS_ANDROID_PERFIL_FLOTA) |
-| Android · Viajes y seguimiento | Se completó el flujo de programación, mapa, seguimiento y cierre. Desde el historial se puede volver al detalle de una operación finalizada. | [Commits de viajes, mapas e historial](URL_COMMITS_ANDROID_VIAJES) |
-| Backend | Se integraron los servicios de perfiles, flota, viajes, rutas y seguimiento con MySQL en el entorno desplegado. Android consume la misma API al registrar un viaje y al recuperar su historial. | [Commits del backend](URL_COMMITS_BACKEND) |
-| Report | Se documentaron el alcance, los criterios de prueba, la ejecución y la entrega de cada componente. | [Cambios del informe](URL_COMMITS_REPORT) |
+| **Repository** | **Branch** | **Commit Id** | **Commit Message** | **Committed on (Date)** |
+|---|---|---|---|---|
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | e6a02b3 | feat(places): implement di layer | 2026-11-29 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | 622a48d | feat(places): implement data layer | 2026-11-29 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | 00ea18c | feat(places): implement domain layer | 2026-11-29 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | aeb2811 | feat(tracking): implement presentation layer | 2026-11-28 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | 77dfed0 | feat(tracking): implement di layer | 2026-11-28 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | dca16d6 | feat(tracking): implement data layer0 | 2026-11-28 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | c9947f5 | feat(tracking): implement dtos and api | 2026-11-28 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | 70a3e6a | feat(tracking): implement domain layer | 2026-11-28 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | da140c9 | feat(trip): implement domain,data,di and presentation layer | 2026-11-28 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | 97bee0d | feat(fleet): implement presentation layer for vehicles | 2026-11-27 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | e0c91a6 | feat(fleet): implement data and di layer | 2026-11-26 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | b584f40 | feat(fleet): implement domain layer | 2026-11-26 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | 908d454 | feat(profile): implement data and di layer | 2026-11-26 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | b584c76 | feat(profile): implement domain layer | 2026-11-26 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | d5eaabd | feat(theme): define application color palette | 2026-11-25 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | b58693c | feat(navigation): define navigation keys | 2026-11-25 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | 45a4fe8 | feat(core): configure network module with Retrofit and Hilt | 2026-11-25 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | fe2ca45 | chore: configure hilt application entry point | 2026-11-24 |
+| 1ACC0238-2620-4939/trakto-webapp | feature/camus | ee201bc | chore: initialize android project with jetpack compose | 2026-11-24 |
+
+[Ver historial de commits de la aplicación](https://github.com/1ACC0238-2620-4939/trakto-webapp/commits/feature/camus)
 
 <div style="page-break-after: always;"></div>
 
