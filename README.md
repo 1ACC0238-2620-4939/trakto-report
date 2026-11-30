@@ -4985,21 +4985,24 @@ El contrato OpenAPI publicado en Render documenta las operaciones que conectan l
 
 ##### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
-| Componente | Entorno | Estado de entrega | Enlace |
-|---|---|---|---|
-| Backend Spring Boot | Render | Desplegado. Swagger UI expone el contrato de la API utilizada por las aplicaciones. | [Swagger UI en Render](https://trakto-backend.onrender.com/swagger-ui/index.html#/) |
-| Base de datos MySQL | [PROVEEDOR DE MYSQL] | Persistencia del backend para perfiles, conductores, vehículos, viajes y seguimiento. | [Evidencia del servicio MySQL](URL_EVIDENCIA_MYSQL) |
-| Aplicación Flutter | Firebase App Distribution | Desarrollo terminado. Distribución prevista de la compilación de acceso y creación de perfil. | [Instalar la versión de Flutter](URL_FIREBASE_FLUTTER) |
-| Aplicación Android nativa | Firebase App Distribution | Desarrollo terminado. Distribución prevista de la compilación de operación y seguimiento. | [Instalar la versión de Android](URL_FIREBASE_ANDROID) |
-| Landing Page | Sitio del proyecto | Entrega de referencia de los sprints anteriores. | [Abrir Landing Page](URL_LANDING_PAGE) |
+| Componente | Plataforma | Enlace |
+|---|---|---|
+| Backend Spring Boot | Render | [Consultar API en Swagger UI](https://trakto-backend.onrender.com/swagger-ui/index.html) |
+| Base de datos compatible con MySQL | TiDB Cloud | [Abrir consola de TiDB Cloud](https://tidbcloud.com/tidbs?orgId=1372813089209396544) |
+| Aplicación móvil | Firebase App Distribution | [Acceder a la versión de prueba](https://appdistribution.firebase.google.com/testerapps/1:648163988971:android:99f9f17a07a3c1712a75ae/releases/68ibg1pfespqo?utm_source=firebase-console) |
+| Landing Page | GitHub Pages | [Visitar Trakto Route](https://1acc0238-2620-4939.github.io/trakto-website/) |
+
+**Aplicación móvil en Firebase App Distribution**
+
+![Trakto Route - Versión publicada en Firebase App Distribution](assets/images/chapter4/sprint-3-firebase-android.png)
+
+**Landing Page en GitHub Pages**
+
+![Trakto Route - Landing Page publicada en GitHub Pages](assets/images/chapter4/sprint-3-landing-page.png)
+
+**Backend en Render**
 
 ![Trakto Route - Despliegue del backend en Render](assets/images/chapter4/sprint-3-render-backend.png)
-
-![Trakto Route - Servicio MySQL del backend](assets/images/chapter4/sprint-3-mysql.png)
-
-![Trakto Route - Versión Flutter en Firebase App Distribution](assets/images/chapter4/sprint-3-firebase-flutter.png)
-
-![Trakto Route - Versión Android en Firebase App Distribution](assets/images/chapter4/sprint-3-firebase-android.png)
 
 <div style="page-break-after: always;"></div>
 
