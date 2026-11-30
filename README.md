@@ -4944,29 +4944,21 @@ La suite Android descrita en el Sprint 2 aporta cinco pruebas unitarias y dos in
 
 ##### 4.2.3.6. Execution Evidence for Sprint Review
 
-**1. Iniciar sesión y crear el perfil en Flutter.** El usuario se autentica y registra sus nombres y apellidos. La captura de confirmación y la ficha de Android deben mostrar el mismo perfil de prueba para que se pueda seguir el cambio de aplicación.
+**1. Ver viaje.** El supervisor selecciona un viaje y consulta su origen, destino y estado actual.
 
-![Trakto Route - Inicio de sesión en Flutter](assets/images/chapter4/sprint-3-flutter-login.png)
+![Trakto Route - Detalle del viaje](assets/images/chapter4/sprint-3-detalle-viaje.png)
 
-![Trakto Route - Creación del perfil en Flutter](assets/images/chapter4/sprint-3-flutter-crear-perfil.png)
+**2. Aplicación conectada al backend.** Al abrir la lista de viajes, la aplicación consulta la API desplegada en Render y muestra los viajes registrados.
 
-**2. Recuperar el perfil y preparar la flota en Android.** El supervisor abre el perfil asociado y revisa el vehículo y el conductor que asignará al viaje.
+![Trakto Route - Lista de viajes obtenida del backend](assets/images/chapter4/sprint-3-app-backend.png)
 
-![Trakto Route - Perfil recuperado en Android](assets/images/chapter4/sprint-3-android-perfil.png)
+**3. Consultar chofer.** Desde la sección de flota, el supervisor abre la ficha del chofer para consultar su nombre y número de licencia.
 
-![Trakto Route - Vehículo y conductor seleccionados en Android](assets/images/chapter4/sprint-3-android-flota.png)
+![Trakto Route - Consulta de chofer](assets/images/chapter4/sprint-3-consulta-chofer.png)
 
-**3. Programar el viaje y consultar la ruta.** El supervisor ingresa las direcciones y abre el mapa del viaje. La evidencia principal es la pantalla de Android con ambos extremos, el trazado, la distancia y la duración estimada.
+**4. Consultar vehículo.** Desde la sección de flota, el supervisor selecciona un vehículo y consulta su placa, capacidad y estado.
 
-![Trakto Route - Ruta del viaje en el mapa de Android](assets/images/chapter4/sprint-3-android-mapa-ruta.png)
-
-**4. Seguir el viaje y revisar su cierre.** Durante el recorrido se consulta la última posición y las paradas. Una vez finalizado, se localiza el mismo viaje en el historial por conductor o por vehículo y se abre su resumen.
-
-![Trakto Route - Seguimiento y paradas del viaje](assets/images/chapter4/sprint-3-android-seguimiento.png)
-
-![Trakto Route - Viaje finalizado en el historial operativo](assets/images/chapter4/sprint-3-android-historial.png)
-
-[Video del recorrido completo en Flutter y Android](URL_VIDEO_EJECUCION_SPRINT_3)
+![Trakto Route - Consulta de vehículo](assets/images/chapter4/sprint-3-consulta-vehiculo.png)
 
 <div style="page-break-after: always;"></div>
 
