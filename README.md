@@ -4950,7 +4950,7 @@ La suite Android descrita en el Sprint 2 aporta cinco pruebas unitarias y dos in
 
 **2. Aplicación conectada al backend.** Al abrir la lista de viajes, la aplicación consulta la API desplegada en Render y muestra los viajes registrados.
 
-![Trakto Route - Lista de viajes obtenida del backend](assets/images/chapter4/sprint-3-app-backend.png)
+![Trakto Route - Lista de viajes obtenida del backend](assets/images/chapter4/sprint-3-app-backend-api.png)
 
 **3. Consultar chofer.** Desde la sección de flota, el supervisor abre la ficha del chofer para consultar su nombre y número de licencia.
 
@@ -4977,9 +4977,9 @@ El contrato OpenAPI publicado en Render documenta las operaciones que conectan l
 | Consultar el seguimiento | `GET /api/v1/trackings/trips/{tripId}/last-position` y `GET /api/v1/trackings/trips/{tripId}/stops` | Permiten consultar la última posición y las paradas de un viaje específico. |
 | Finalizar y recuperar el viaje | `PATCH /api/v1/trips/{tripId}/complete` y `GET /api/v1/trips/status/{status}` | El primero registra el cierre. El segundo permite recuperar viajes por estado para consultar los finalizados. |
 
-[Swagger UI del backend desplegado en Render](https://trakto-backend.onrender.com/swagger-ui/index.html#/)
+![Backend](assets/images/chapter4/sprint-3-app-backend.png)
 
-![Trakto Route - Contrato OpenAPI de perfiles y viajes en Render](assets/images/chapter4/sprint-3-swagger-render.png)
+**Backend desplegado :** [Swagger UI en Render](https://trakto-backend.onrender.com/swagger-ui/index.html#/)
 
 <div style="page-break-after: always;"></div>
 
