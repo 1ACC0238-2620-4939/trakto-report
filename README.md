@@ -2755,7 +2755,7 @@ A continuación, se presenta una captura del **Product Backlog de Trakto Route e
 
 **Enlace público del Product Backlog en Trello:**  
 
-https://trello.com/invite/b/6a9f35b637f25ac414075cf7/ATTIf84a9d213de599cd378224b9c2fa3fe4F4197A6F/mi-tablero-de-trello
+https://trello.com/b/5EHE6TRc
 
 <div style="page-break-after: always;"></div>
 
@@ -4359,7 +4359,7 @@ La siguiente tabla identifica las herramientas utilizadas durante el ciclo de vi
 | Software Deployment | Railway | Despliegue del Landing Page y los RESTful Web Services. | https://railway.com/ |
 
 
-**Product Backlog:** [Tablero de Trakto Route en Trello](https://trello.com/invite/b/6a9f35b637f25ac414075cf7/ATTIf84a9d213de599cd378224b9c2fa3fe4F4197A6F/mi-tablero-de-trello)
+**Product Backlog:** [Tablero de Trakto Route en Trello](https://trello.com/b/5EHE6TRc)
 
 
 
@@ -4515,7 +4515,7 @@ Las tareas visuales terminadas corresponden a pantallas con datos de ejemplo y n
 ![Trakto Route - Sprint Backlog 1](assets/images/chapter4/sprint-1-trello.png)
 
 
-**Tablero público del Sprint 1 :**[Tablero público del Sprint 1](https://trello.com/invite/b/6af3b1b69b1ee5d32605dbd9/ATTI2cedfc04eaca104443b1eb4d36240fb29D6CEE64/trakto-route-sprint-1).
+**Tablero público del Sprint 1 :**[Tablero público del Sprint 1](https://trello.com/b/5EHE6TRc).
 
 Los estados Done corresponden a las tareas de construcción visual. Los servicios del backend continúan con avance parcial al cierre del Sprint.
 
@@ -4690,7 +4690,7 @@ El backlog descompone las historias seleccionadas en tareas verificables. Las ho
 
 ![Trakto Route - Sprint Backlog 2](assets/images/chapter4/sprint-2-trello.png)
 
-**Tablero público del Sprint 2 :**[Tablero público del Sprint 2](https://trello.com/invite/b/6a9f35b637f25ac414075cf7/ATTIf84a9d213de599cd378224b9c2fa3fe4F4197A6F/mi-tablero-de-trello)
+**Tablero público del Sprint 2 :**[Tablero público del Sprint 2](https://trello.com/b/5EHE6TRc)
 
 
 La aplicación Android contiene componentes de comunicación con servicios REST y almacenamiento local. No obstante, las capturas y la existencia de dichos componentes no son suficientes para acreditar por sí solas una sincronización extremo a extremo con la versión AV2 del backend. Según la planificación documentada, la integración de Google Maps SDK y la visualización de rutas dentro de Android permanecen pendientes en la tarea S2-T13. Cada tarea del Sprint Backlog debe vincularse con una User Story, un responsable, su estado y la evidencia del criterio de aceptación correspondiente.
@@ -5281,7 +5281,7 @@ JetBrains. (s. f.). *Kotlin coding conventions*. https://kotlinlang.org/docs/cod
 | PlantUML | Elaboración de diagramas de clases y diseño de base de datos. | [PlantUML](https://plantuml.com/) |
 | Figma | Elaboración de wireframes, mock-ups y prototipo interactivo. | [Prototipo Android](https://www.figma.com/proto/iki5xVD77DlyMXdc7jURuv/%E2%9D%96-Untitled-UI-Icons-%E2%80%93-1-100--essential-Figma-icons--Community-?node-id=3304-1968&p=f&t=dASNVbd0gkis1VNP-1&scaling=min-zoom&content-scaling=fixed&page-id=184%3A34401&starting-point-node-id=3304%3A1306) |
 | Lucidchart | Elaboración de Mobile Applications Wireflow Diagrams y Mobile Applications User Flow Diagrams. | [Wireflows](https://lucid.app/lucidchart/16c216a1-8a57-45b4-b935-3eebdfa8efca/edit?viewport_loc=2463%2C2106%2C2064%2C949%2C0_0&invitationId=inv_61427efe-04a5-4da6-99c4-10828bc7d992) / [User Flows](https://lucid.app/lucidchart/8cef2211-8ff9-46c5-b351-2ab7bf62c41e/edit?viewport_loc=-3616%2C2943%2C3288%2C1921%2C0_0&invitationId=inv_0b4dc3ef-dfc5-42b0-9590-027918e81afb) |
-| Trello | Organización del Product Backlog y seguimiento de tareas por Sprint. | [Tablero del proyecto](https://trello.com/invite/b/6a9f35b637f25ac414075cf7/ATTIf84a9d213de599cd378224b9c2fa3fe4F4197A6F/mi-tablero-de-trello) |
+| Trello | Organización del Product Backlog y seguimiento de tareas por Sprint. | [Tablero del proyecto](https://trello.com/b/5EHE6TRc) |
 | Git y GitHub | Control de versiones y almacenamiento del informe y código fuente. | [Informe](https://github.com/1ACC0238-2620-4939/trakto-report) / [Android](https://github.com/1ACC0238-2620-4939/trakto-webapp) / [Flutter](https://github.com/1ACC0238-2620-4939/trakto-webapp-flutter) / [Backend](https://github.com/1ACC0238-2620-4939/trakto-backend) / [Landing Page](https://github.com/1ACC0238-2620-4939/trakto-website) |
 | Visual Studio Code | Desarrollo del Landing Page con HTML y CSS. | [Visual Studio Code](https://code.visualstudio.com/) |
 | IntelliJ IDEA | Desarrollo del backend con Java 25 y Spring Boot 4.1.1. | [IntelliJ IDEA](https://www.jetbrains.com/idea/) |
