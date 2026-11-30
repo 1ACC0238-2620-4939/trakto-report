@@ -4883,27 +4883,25 @@ Alexander Piero Fernandez Garfias realizó el desarrollo de Flutter, Android y b
 
 <div style="page-break-after: always;"></div>
 
-##### 4.2.3.3. Sprint Backlog 3
+##### 4.2.3.1. Sprint Planning 3
 
-| ID | Historia o referencia | Tarea y criterio de cierre | Responsable | Estado |
-|---|---|---|---|---|
-| S3-T01 | US02 retomada · Integración de perfil | Completar el inicio de sesión en Flutter y asociar el perfil creado a la referencia del usuario. | Alexander Fernandez | Done |
-| S3-T02 | US03, US04 · 4 SP | Recuperar en Android el perfil creado en Flutter, editar el nombre y conservar el cambio al volver a consultarlo. | Alexander Fernandez | Done |
-| S3-T03 | US24, US26 · 4 SP | Actualizar la capacidad de un vehículo y la licencia de un conductor. Mostrar los valores guardados al abrir sus fichas. | Alexander Fernandez | Done |
-| S3-T04 | US17, US18, US08 retomadas · S2-T13 | Integrar geocodificación y cálculo de rutas. Al programar un viaje, mostrar en Android el recorrido entre origen y destino, su distancia y su duración estimada. | Alexander Fernandez | Done |
-| S3-T05 | US19, US20, US22 retomadas | Integrar inicio, seguimiento, consulta de paradas y finalización para un mismo viaje. | Alexander Fernandez | Done |
-| S3-T06 | US13, US16, US36 · 11 SP | Consultar viajes finalizados, filtrar el historial y revisar las incidencias asociadas. Mostrar el estado vacío cuando la consulta carece de coincidencias. | Alexander Fernandez | Done |
-| S3-T07 | US14, US15, US38, US39 · 12 SP | Abrir las fichas de un conductor y un vehículo y consultar los viajes e incidencias vinculados a cada uno. | Alexander Fernandez | Done |
-| S3-T08 | US37 · 5 SP · TS04 | Presentar el resumen de una operación finalizada con sus horas de inicio y fin, duración planificada y paradas registradas. | Alexander Fernandez | Done |
-| S3-T09 | Integración y entrega | Desplegar Spring Boot en Render con persistencia MySQL y preparar ambas compilaciones móviles para Firebase App Distribution. | Alexander Fernandez | Done |
-| S3-T10 | Pruebas | Completar los casos de revisión de acceso, perfil, flota, rutas, seguimiento e historial. | Alexander Fernandez | Done |
-| S3-T11 | Report | Redactar el cierre del sprint y organizar las referencias a capturas, repositorios y entregas. | Alexander Fernandez y colaboradores de Report | Done |
+| Campo | Detalle |
+|---|---|
+| Sprint # | Sprint 3 |
+| Date | Lunes 16/11/2026 |
+| Time | 2:00 p. m. (hora de Lima) |
+| Location | Reunión virtual por Discord |
+| Prepared By | Alexander Piero Fernandez Garfias |
+| Attendees | Alexander Fernandez, Cesar Linares, Jeferson Aguilar, Jose Chirito y Jean Loa |
+| Sprint 2 Review Summary | Android ya contaba con pantallas de viajes, flota y seguimiento. Quedaba pendiente mostrar la ruta en el mapa con datos del backend. |
+| Sprint 2 Retrospective Summary | Se acordó usar un mismo viaje para probar la asignación de flota, el seguimiento y la consulta del historial. |
+| Sprint Goal | Completar en Android el recorrido de un viaje, desde la asignación del conductor y del vehículo hasta su cierre, con la ruta visible en el mapa y los datos guardados en el backend de Render. |
+| User Stories seleccionadas | US03, US04, US13, US14, US15, US16, US24, US26, US36, US37, US38 y US39. |
+| Sum of Story Points | 36 puntos planificados. |
+| Sprint Velocity | 36 puntos completados. |
+| Inicio y fin del sprint | Del lunes 16/11/2026 al domingo 29/11/2026. |
+| Sprint Review Meeting | Domingo 29/11/2026, 3:00 p. m. (hora de Lima), por Discord. |
 
-Las historias retomadas enlazan el trabajo del sprint con entregas anteriores. Los 36 puntos corresponden a las doce historias asignadas al Sprint 3 en el Product Backlog.
-
-![Trakto Route - Tablero del Sprint 3](assets/images/chapter4/sprint-3-trello.png)
-
-[Tablero de Trello del Sprint 3](URL_TRELLO_SPRINT_3)
 
 <div style="page-break-after: always;"></div>
 
