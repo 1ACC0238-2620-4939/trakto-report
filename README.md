@@ -4840,6 +4840,197 @@ Durante el Sprint 2, el equipo coordinó las actividades mediante Discord y regi
 
 <div style="page-break-after: always;"></div>
 
+#### 4.2.3. Sprint 3
+
+En el Sprint 3 se completó el desarrollo de **Trakto Route**. La aplicación **Flutter** se encarga del inicio de sesión y de la creación del perfil. La aplicación **Android**, desarrollada con Kotlin y Jetpack Compose, concentra la operación de transporte. Desde ella, el supervisor puede actualizar la flota, asignar un conductor y un vehículo, consultar la ruta en el mapa y revisar el viaje una vez finalizado.
+
+Ambas aplicaciones trabajan con el mismo backend de Spring Boot, desplegado en **Render**, y con la información que el servidor guarda en **MySQL**. La distribución de las dos aplicaciones a los evaluadores se realizará mediante **Firebase App Distribution**.
+
+<div style="page-break-after: always;"></div>
+
+##### 4.2.3.1. Sprint Planning 3
+
+| Campo | Detalle |
+|---|---|
+| Sprint # | Sprint 3 — Trabajo Final |
+| Date / Time | [FECHA DE PLANIFICACIÓN] · [HORA DE LIMA] |
+| Location | Discord |
+| Prepared By | Alexander Piero Fernandez Garfias |
+| Attendees | Alexander Piero Fernandez Garfias, Cesar Alejandro Linares Bernable, Jeferson Renzo Aguilar Aguayo, Jose Raul Chirito Torres y Jean Franck Loa Rojas |
+| Sprint 2 Review Summary | Android ya contaba con pantallas de viajes, flota y seguimiento. El backend incorporaba servicios de rutas. Quedaba por completar su integración en el mapa de Android y demostrar el recorrido con datos del servidor desplegado. |
+| Sprint 2 Retrospective Summary | Para la revisión final se acordó seguir un mismo viaje desde su programación hasta su aparición en el historial. Usar el mismo perfil, vehículo y conductor permite comprobar la relación entre las pantallas de ambas aplicaciones. |
+| Sprint Goal | Crear un perfil en Flutter, recuperarlo desde Android y completar un viaje con flota asignada, ruta visible, seguimiento e historial a través del backend de Render. |
+| User Stories seleccionadas | US03, US04, US13, US14, US15, US16, US24, US26, US36, US37, US38 y US39, según la sección 2.4.3 del Product Backlog. |
+| Technical Stories relacionadas | TS04, servicios para el historial operativo. También se retomó S2-T13, visualización de rutas en el mapa de Android. |
+| Sum of Story Points | 36 puntos planificados. Perfil aporta 4, actualización de flota aporta 4 e historial operativo aporta 28. |
+| Sprint Velocity | [PUNTOS ACEPTADOS EN LA SPRINT REVIEW] |
+| Inicio y fin del sprint | [FECHA DE INICIO] – [FECHA DE CIERRE] |
+| Sprint Review Meeting | [FECHA DE REVISIÓN] · [HORA DE LIMA] · Discord |
+
+<div style="page-break-after: always;"></div>
+
+##### 4.2.3.2. Aspect Leaders and Collaborators
+
+Alexander Piero Fernandez Garfias realizó el desarrollo de Flutter, Android y backend, la integración, las pruebas y la preparación de las entregas. Los demás integrantes participaron exclusivamente en **Report**. En la matriz, **L** indica al responsable y **C** a un colaborador.
+
+| Team Member | GitHub Username | Flutter | Android y mapas | Backend y MySQL | Pruebas y despliegue | Report |
+|---|---|:---:|:---:|:---:|:---:|:---:|
+| Fernandez Garfias, Alexander Piero | Dostoyevsk1 | L | L | L | L | L |
+| Linares Bernable, Cesar Alejandro | Cesar-Linares | — | — | — | — | C |
+| Aguilar Aguayo, Jeferson Renzo | JeferSomBlan | — | — | — | — | C |
+| Chirito Torres, Jose Raul | JoseR044 | — | — | — | — | C |
+| Loa Rojas, Jean Franck | JeanLoa | — | — | — | — | C |
+
+<div style="page-break-after: always;"></div>
+
+##### 4.2.3.3. Sprint Backlog 3
+
+| ID | Historia o referencia | Tarea y criterio de cierre | Responsable | Estado |
+|---|---|---|---|---|
+| S3-T01 | US02 retomada · Integración de perfil | Completar el inicio de sesión en Flutter y asociar el perfil creado a la referencia del usuario. | Alexander Fernandez | Done |
+| S3-T02 | US03, US04 · 4 SP | Recuperar en Android el perfil creado en Flutter, editar el nombre y conservar el cambio al volver a consultarlo. | Alexander Fernandez | Done |
+| S3-T03 | US24, US26 · 4 SP | Actualizar la capacidad de un vehículo y la licencia de un conductor. Mostrar los valores guardados al abrir sus fichas. | Alexander Fernandez | Done |
+| S3-T04 | US17, US18, US08 retomadas · S2-T13 | Integrar geocodificación y cálculo de rutas. Al programar un viaje, mostrar en Android el recorrido entre origen y destino, su distancia y su duración estimada. | Alexander Fernandez | Done |
+| S3-T05 | US19, US20, US22 retomadas | Integrar inicio, seguimiento, consulta de paradas y finalización para un mismo viaje. | Alexander Fernandez | Done |
+| S3-T06 | US13, US16, US36 · 11 SP | Consultar viajes finalizados, filtrar el historial y revisar las incidencias asociadas. Mostrar el estado vacío cuando la consulta carece de coincidencias. | Alexander Fernandez | Done |
+| S3-T07 | US14, US15, US38, US39 · 12 SP | Abrir las fichas de un conductor y un vehículo y consultar los viajes e incidencias vinculados a cada uno. | Alexander Fernandez | Done |
+| S3-T08 | US37 · 5 SP · TS04 | Presentar el resumen de una operación finalizada con sus horas de inicio y fin, duración planificada y paradas registradas. | Alexander Fernandez | Done |
+| S3-T09 | Integración y entrega | Desplegar Spring Boot en Render con persistencia MySQL y preparar ambas compilaciones móviles para Firebase App Distribution. | Alexander Fernandez | Done |
+| S3-T10 | Pruebas | Completar los casos de revisión de acceso, perfil, flota, rutas, seguimiento e historial. | Alexander Fernandez | Done |
+| S3-T11 | Report | Redactar el cierre del sprint y organizar las referencias a capturas, repositorios y entregas. | Alexander Fernandez y colaboradores de Report | Done |
+
+Las historias retomadas enlazan el trabajo del sprint con entregas anteriores. Los 36 puntos corresponden a las doce historias asignadas al Sprint 3 en el Product Backlog.
+
+![Trakto Route - Tablero del Sprint 3](assets/images/chapter4/sprint-3-trello.png)
+
+[Tablero de Trello del Sprint 3](URL_TRELLO_SPRINT_3)
+
+<div style="page-break-after: always;"></div>
+
+##### 4.2.3.4. Development Evidence for Sprint Review
+
+| Componente | Cambio del Sprint 3 | Evidencia de desarrollo |
+|---|---|---|
+| Flutter | Se completaron las pantallas de inicio de sesión y creación del perfil. El alta asocia los nombres y apellidos con la referencia del usuario. | [Commits de Flutter](URL_COMMITS_FLUTTER) |
+| Android · Perfil y flota | Se conectaron las fichas de perfil, vehículo y conductor con la API. Las pantallas de edición recuperan los datos guardados por el backend. | [Commits de perfil y flota](URL_COMMITS_ANDROID_PERFIL_FLOTA) |
+| Android · Viajes y seguimiento | Se completó el flujo de programación, mapa, seguimiento y cierre. Desde el historial se puede volver al detalle de una operación finalizada. | [Commits de viajes, mapas e historial](URL_COMMITS_ANDROID_VIAJES) |
+| Backend | Se integraron los servicios de perfiles, flota, viajes, rutas y seguimiento con MySQL en el entorno desplegado. Android consume la misma API al registrar un viaje y al recuperar su historial. | [Commits del backend](URL_COMMITS_BACKEND) |
+| Report | Se documentaron el alcance, los criterios de prueba, la ejecución y la entrega de cada componente. | [Cambios del informe](URL_COMMITS_REPORT) |
+
+<div style="page-break-after: always;"></div>
+
+##### 4.2.3.5. Testing Suite Evidence for Sprint Review
+
+La revisión comienza con una cuenta de prueba en Flutter. En Android se utiliza el perfil de esa cuenta y se sigue un mismo viaje para contrastar lo que muestra cada pantalla con los datos del backend.
+
+| Caso | Acción de prueba | Resultado esperado |
+|---|---|---|
+| CP01 · Acceso en Flutter | Intentar iniciar sesión con una contraseña incorrecta y repetir con credenciales válidas. | Flutter informa del primer intento fallido y permite continuar en el segundo. |
+| CP02 · Perfil entre aplicaciones | Crear el perfil en Flutter, consultarlo en Android, cambiar un apellido y volver a abrir la ficha. | Se recupera el mismo perfil y se muestra el apellido actualizado. |
+| CP03 · Flota | Cambiar la capacidad del vehículo y la licencia del conductor. Salir de cada ficha y consultarla de nuevo. | Cada ficha conserva el valor actualizado y corresponde al registro seleccionado. |
+| CP04 · Ruta en el mapa | Programar un viaje con dos direcciones conocidas y abrir el detalle en Android. | Los puntos de origen y destino coinciden con la selección. El mapa dibuja el recorrido y el detalle muestra distancia y duración estimada. |
+| CP05 · Seguimiento | Iniciar el viaje de prueba, registrar posiciones y consultar una parada del recorrido. | La última posición y la parada pertenecen al mismo viaje que aparece en pantalla. |
+| CP06 · Historial | Finalizar el viaje y buscarlo por conductor y por vehículo. Repetir la consulta con un filtro sin coincidencias. | El viaje aparece en ambas búsquedas y la aplicación muestra un estado vacío para el último filtro. |
+| CP07 · Resumen de operación | Consultar el viaje finalizado y revisar sus horarios, paradas e incidencias registradas. | El resumen pertenece al viaje seleccionado y permite comparar su ejecución con la planificación. |
+
+La suite Android descrita en el Sprint 2 aporta cinco pruebas unitarias y dos instrumentadas como base de regresión. Los resultados de la corrida final y el registro de los casos funcionales tienen espacios independientes.
+
+[Resultado de la suite automatizada](URL_RESULTADO_SUITE_ANDROID) · [Registro de pruebas funcionales del Sprint 3](URL_REGISTRO_PRUEBAS_SPRINT_3)
+
+![Trakto Route - Resultado de la suite automatizada del Sprint 3](assets/images/chapter4/sprint-3-suite-android.png)
+
+<div style="page-break-after: always;"></div>
+
+##### 4.2.3.6. Execution Evidence for Sprint Review
+
+**1. Iniciar sesión y crear el perfil en Flutter.** El usuario se autentica y registra sus nombres y apellidos. La captura de confirmación y la ficha de Android deben mostrar el mismo perfil de prueba para que se pueda seguir el cambio de aplicación.
+
+![Trakto Route - Inicio de sesión en Flutter](assets/images/chapter4/sprint-3-flutter-login.png)
+
+![Trakto Route - Creación del perfil en Flutter](assets/images/chapter4/sprint-3-flutter-crear-perfil.png)
+
+**2. Recuperar el perfil y preparar la flota en Android.** El supervisor abre el perfil asociado y revisa el vehículo y el conductor que asignará al viaje.
+
+![Trakto Route - Perfil recuperado en Android](assets/images/chapter4/sprint-3-android-perfil.png)
+
+![Trakto Route - Vehículo y conductor seleccionados en Android](assets/images/chapter4/sprint-3-android-flota.png)
+
+**3. Programar el viaje y consultar la ruta.** El supervisor ingresa las direcciones y abre el mapa del viaje. La evidencia principal es la pantalla de Android con ambos extremos, el trazado, la distancia y la duración estimada.
+
+![Trakto Route - Ruta del viaje en el mapa de Android](assets/images/chapter4/sprint-3-android-mapa-ruta.png)
+
+**4. Seguir el viaje y revisar su cierre.** Durante el recorrido se consulta la última posición y las paradas. Una vez finalizado, se localiza el mismo viaje en el historial por conductor o por vehículo y se abre su resumen.
+
+![Trakto Route - Seguimiento y paradas del viaje](assets/images/chapter4/sprint-3-android-seguimiento.png)
+
+![Trakto Route - Viaje finalizado en el historial operativo](assets/images/chapter4/sprint-3-android-historial.png)
+
+[Video del recorrido completo en Flutter y Android](URL_VIDEO_EJECUCION_SPRINT_3)
+
+<div style="page-break-after: always;"></div>
+
+##### 4.2.3.7. Services Documentation Evidence for Sprint Review
+
+El contrato OpenAPI publicado en Render documenta las operaciones que conectan las dos aplicaciones. En la creación del perfil, la referencia de usuario vincula los datos personales con la cuenta que inició sesión en Flutter. Para el cálculo de rutas, el servicio recibe coordenadas de origen y destino.
+
+| Operación | Método y endpoint | Datos relevantes para la revisión |
+|---|---|---|
+| Crear el perfil desde Flutter | `POST /api/v1/profiles` | El cuerpo incluye `userReferenceId`, `givenNames`, `paternalSurname` y `maternalSurname`. |
+| Recuperar el perfil desde Android | `GET /api/v1/profiles/users/{userReferenceId}` | La referencia de la cuenta permite localizar el perfil y recuperar su `profileId`. |
+| Actualizar el nombre | `PATCH /api/v1/profiles/{profileId}/full-name` | Actualiza los nombres y apellidos del perfil seleccionado. |
+| Editar la flota | `PATCH /api/v1/vehicles/{vehicleId}/capacity` y `PATCH /api/v1/drivers/{driverId}/license-number` | Cada operación identifica el registro que se va a modificar. |
+| Calcular la ruta | `GET /api/v1/routes` | Recibe `originLatitude`, `originLongitude`, `destinationLatitude` y `destinationLongitude`. |
+| Programar un viaje | `POST /api/v1/trips` | Vincula el conductor y el vehículo con el origen, el destino y la hora programada. |
+| Consultar el seguimiento | `GET /api/v1/trackings/trips/{tripId}/last-position` y `GET /api/v1/trackings/trips/{tripId}/stops` | Permiten consultar la última posición y las paradas de un viaje específico. |
+| Finalizar y recuperar el viaje | `PATCH /api/v1/trips/{tripId}/complete` y `GET /api/v1/trips/status/{status}` | El primero registra el cierre. El segundo permite recuperar viajes por estado para consultar los finalizados. |
+
+[Swagger UI del backend desplegado en Render](https://trakto-backend.onrender.com/swagger-ui/index.html#/)
+
+![Trakto Route - Contrato OpenAPI de perfiles y viajes en Render](assets/images/chapter4/sprint-3-swagger-render.png)
+
+<div style="page-break-after: always;"></div>
+
+##### 4.2.3.8. Software Deployment Evidence for Sprint Review
+
+| Componente | Entorno | Estado de entrega | Enlace |
+|---|---|---|---|
+| Backend Spring Boot | Render | Desplegado. Swagger UI expone el contrato de la API utilizada por las aplicaciones. | [Swagger UI en Render](https://trakto-backend.onrender.com/swagger-ui/index.html#/) |
+| Base de datos MySQL | [PROVEEDOR DE MYSQL] | Persistencia del backend para perfiles, conductores, vehículos, viajes y seguimiento. | [Evidencia del servicio MySQL](URL_EVIDENCIA_MYSQL) |
+| Aplicación Flutter | Firebase App Distribution | Desarrollo terminado. Distribución prevista de la compilación de acceso y creación de perfil. | [Instalar la versión de Flutter](URL_FIREBASE_FLUTTER) |
+| Aplicación Android nativa | Firebase App Distribution | Desarrollo terminado. Distribución prevista de la compilación de operación y seguimiento. | [Instalar la versión de Android](URL_FIREBASE_ANDROID) |
+| Landing Page | Sitio del proyecto | Entrega de referencia de los sprints anteriores. | [Abrir Landing Page](URL_LANDING_PAGE) |
+
+![Trakto Route - Despliegue del backend en Render](assets/images/chapter4/sprint-3-render-backend.png)
+
+![Trakto Route - Servicio MySQL del backend](assets/images/chapter4/sprint-3-mysql.png)
+
+![Trakto Route - Versión Flutter en Firebase App Distribution](assets/images/chapter4/sprint-3-firebase-flutter.png)
+
+![Trakto Route - Versión Android en Firebase App Distribution](assets/images/chapter4/sprint-3-firebase-android.png)
+
+<div style="page-break-after: always;"></div>
+
+##### 4.2.3.9. Team Collaboration Insights during Sprint
+
+Alexander Piero Fernandez Garfias fue el único responsable de la implementación técnica del Sprint 3. Su contribución abarca el flujo de acceso en Flutter, la lógica operativa de Android, los servicios Spring Boot, la persistencia en MySQL, las pruebas y la preparación de las compilaciones. En **Report**, Alexander consolidó la sección y los otros cuatro integrantes participaron en la documentación.
+
+| Integrante | Contribución al Sprint 3 |
+|---|---|
+| Alexander Piero Fernandez Garfias | Flutter, Android, backend, integración, pruebas, despliegue y Report. |
+| Cesar Alejandro Linares Bernable | Report |
+| Jeferson Renzo Aguilar Aguayo | Report |
+| Jose Raul Chirito Torres | Report |
+| Jean Franck Loa Rojas | Report |
+
+[Contribuciones de Flutter](URL_INSIGHTS_FLUTTER) · [Contribuciones de Android](URL_INSIGHTS_ANDROID) · [Contribuciones del backend](URL_INSIGHTS_BACKEND) · [Contribuciones de Report](URL_INSIGHTS_REPORT)
+
+![Trakto Route - Contribuciones de desarrollo del Sprint 3](assets/images/chapter4/sprint-3-desarrollo-contribuciones.png)
+
+![Trakto Route - Contribuciones al Report del Sprint 3](assets/images/chapter4/sprint-3-report-contribuciones.png)
+
+<div style="page-break-after: always;"></div>
+
+
 ### 4.3. Validation Interviews
 
 La validación de Trakto Route considera entrevistas con representantes de las empresas de transporte y los clientes que contratan sus servicios. Las sesiones permiten evaluar la comprensión del Landing Page y la facilidad de uso de la aplicación, identificando oportunidades de mejora.
