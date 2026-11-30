@@ -241,6 +241,16 @@
             - [4.2.2.7. Services Documentation Evidence for Sprint Review](#4227-services-documentation-evidence-for-sprint-review)
             - [4.2.2.8. Software Deployment Evidence for Sprint Review](#4228-software-deployment-evidence-for-sprint-review)
             - [4.2.2.9. Team Collaboration Insights during Sprint](#4229-team-collaboration-insights-during-sprint)
+        - [4.2.3. Sprint 3 (Cierre TB2)](#423-sprint-3-cierre-tb2)
+            - [4.2.3.1. Sprint Planning 3](#4231-sprint-planning-3)
+            - [4.2.3.2. Aspect Leaders and Collaborators](#4232-aspect-leaders-and-collaborators)
+            - [4.2.3.3. Sprint Backlog 3](#4233-sprint-backlog-3)
+            - [4.2.3.4. Development Evidence for Sprint Review](#4234-development-evidence-for-sprint-review)
+            - [4.2.3.5. Testing Suite Evidence for Sprint Review](#4235-testing-suite-evidence-for-sprint-review)
+            - [4.2.3.6. Execution Evidence for Sprint Review](#4236-execution-evidence-for-sprint-review)
+            - [4.2.3.7. Services Documentation Evidence for Sprint Review](#4237-services-documentation-evidence-for-sprint-review)
+            - [4.2.3.8. Software Deployment Evidence for Sprint Review](#4238-software-deployment-evidence-for-sprint-review)
+            - [4.2.3.9. Team Collaboration Insights during Sprint](#4239-team-collaboration-insights-during-sprint)
     - [4.3. Validation Interviews](#43-validation-interviews)
         - [4.3.1. Diseño de Entrevistas](#431-diseño-de-entrevistas)
         - [4.3.3. Evaluaciones según heurísticas](#433-evaluaciones-según-heurísticas)
@@ -296,6 +306,8 @@ En el siguiente cuadro se describen las acciones realizadas y los enunciados de 
 | | **Loa Rojas, Jean Franck** | Continuó fortaleciendo sus conocimientos de Kotlin y desarrollo de aplicaciones Android mediante su participación en las actividades relacionadas con la evolución de la aplicación móvil durante el Sprint 2. Amplió su comprensión sobre la organización de interfaces, navegación entre pantallas, consumo de servicios REST y relación entre las funcionalidades móviles y los procesos gestionados por el backend. | Reconoció la importancia de profundizar en arquitectura de aplicaciones Android, integración con API REST, persistencia local y pruebas de funcionamiento. Asimismo, identificó la necesidad de mantener un aprendizaje constante para resolver dificultades de compatibilidad, conectividad y comunicación entre los componentes del sistema. |
 | | **Conclusiones** | Durante AV2, el equipo amplió sus conocimientos en desarrollo móvil con Kotlin y Jetpack Compose, implementación de servicios REST con Spring Boot, persistencia con MySQL, integración de componentes mediante DDD y aplicación de pruebas automatizadas. Se avanzó en la evolución funcional de Trakto Route y se comprobó el funcionamiento local del backend, su conexión con MySQL y la disponibilidad de su documentación mediante Swagger. Estas actividades permitieron relacionar conocimientos teóricos con problemas técnicos reales del proyecto. | El equipo reconoció que el aprendizaje continuo y autónomo es indispensable para integrar correctamente los componentes de una solución de software. Asimismo, identificó la necesidad de fortalecer sus competencias en pruebas de integración, seguridad, servicios geográficos, validación con usuarios y despliegue público, a fin de completar las funcionalidades pendientes y presentar evidencias verificables del funcionamiento de Trakto Route. |
 
+| **TB2 (borrador sujeto a validación)** | **Aguilar Aguayo Jeferson Renzo** | Revisar con el integrante la aplicación de conocimientos de integración móvil, REST y autenticación JWT durante la validación del proyecto; la atribución individual requiere confirmación. | Revisar con el integrante cómo la resolución de problemas de conectividad y pruebas motivó el aprendizaje continuo; aporte sujeto a su validación. |
+| **TB2** | **Conclusiones del equipo (propuesta)** | La integración comprobada de aplicaciones móviles y servicios REST permitió al equipo aplicar conocimientos de autenticación, persistencia y pruebas; la cartografía Android y la ruta vial siguen pendientes. | Las verificaciones revelaron la necesidad de seguir aprendiendo sobre seguridad, cartografía y pruebas integrales. Las conclusiones requieren revisión del equipo. |
 <div style="page-break-after: always;"></div>
 
 # Objetivos SMART
@@ -4844,6 +4856,8 @@ Durante el Sprint 2, el equipo coordinó las actividades mediante Discord y regi
 
 ## 4.2.3. Sprint 3 (Cierre TB2)
 
+**Actualización de evidencia:** El backend público respondió en Render durante TRK-004B. Las mejoras posteriores de las aplicaciones y de términos permanecen locales. La cartografía de fondo Android y la validación de polilíneas reales en ambos segmentos siguen pendientes; los resultados históricos inferiores deben contrastarse con la matriz de pruebas antes de declararlos vigentes. La distribución Firebase y las entrevistas requieren evidencia humana.
+
 #### 4.2.3.1. Sprint Planning 3
 
 En el Sprint 3 (cierre TB2) el equipo priorizó el cumplimiento integral de las observaciones docentes de AV2 y la arquitectura de costo cero (USD 0.00 / PEN 0.00):
@@ -4854,7 +4868,11 @@ En el Sprint 3 (cierre TB2) el equipo priorizó el cumplimiento integral de las 
 - **Consolidación del backend (`trakto-backend`, Java 25 + Spring Boot 4.1.1):** seguridad JWT obligatoria en `/api/v1/**`, autorización por rol y aislamiento multiempresa (`carrierOrganizationId` / `clientOrganizationId`, devolviendo `401`/`403` ante accesos no autorizados), enrutamiento vial gratuito OpenRouteService + respaldo real OSRM y geocodificación OSM Nominatim, documentación OpenAPI 3.1 con `bearerAuth` global, y configuración lista para Render Free (Docker 512 MB) + TiDB Cloud Starter.
 - **Actualización de Landing Page (`trakto-website`):** eliminación de puntos finales en titulares principales, descripción explícita de ambas aplicaciones (transportista y cliente) y orden alfabético del equipo.
 
-#### 4.2.3.2. Sprint Backlog 3
+#### 4.2.3.2. Aspect Leaders and Collaborators
+
+Las responsabilidades individuales de Sprint 3 quedan pendientes de confirmación por sus autores.
+
+#### 4.2.3.3. Sprint Backlog 3
 
 | Elemento | Alcance / User Stories | Repositorio y rama | Estado |
 |---|---|---|---|
@@ -4866,7 +4884,7 @@ En el Sprint 3 (cierre TB2) el equipo priorizó el cumplimiento integral de las 
 | Ajustes de Landing Page TB2 | Corrección de titulares y dualidad de segmentos | `trakto-website` (`feature/trk-003-landing-tb2`) | Completado y validado |
 | Despliegue público Render/TiDB y Firebase App Distribution | Configuración Docker/Render preparada; activación en cuentas gratuitas | `trakto-backend` + APKs | Pendiente de activación en cuenta gratuita |
 
-#### 4.2.3.3. Development Evidence for Sprint Review
+#### 4.2.3.4. Development Evidence for Sprint Review
 
 Las mejoras del Sprint 3 fueron registradas con Conventional Commits en ramas dedicadas de cierre (sin modificar `main`/`develop` hasta aprobación del equipo):
 
@@ -4875,7 +4893,7 @@ Las mejoras del Sprint 3 fueron registradas con Conventional Commits en ramas de
 - `trakto-webapp-flutter` (Flutter cliente) — rama `feature/trk-003-client-app`, commit `a83a057`: rediseño exclusivo para clientes (2 pestañas: Envíos y Perfil), autenticación JWT, filtros y caché offline, detalle con mapa OpenStreetMap (`flutter_map`), actualización manual/periódica, incidencias/eventos reales y actualización de AGP a `9.1.1`.
 - `trakto-website` — rama `feature/trk-003-landing-tb2`, commit `5982781`: eliminación de puntos finales en titulares, propuesta para ambos segmentos y equipo en orden alfabético.
 
-#### 4.2.3.4. Testing Suite Evidence for Sprint Review
+#### 4.2.3.5. Testing Suite Evidence for Sprint Review
 
 | Suite | Comando ejecutado | Resultado comprobado |
 |---|---|---|
@@ -4886,7 +4904,7 @@ Las mejoras del Sprint 3 fueron registradas con Conventional Commits en ramas de
 | Instalación en paralelo (Emulador `Pixel_7_Natura` API 33) | `adb install -r` de `pe.trako.traktoroute` y `pe.trako.traktoroute.client` | **PASS** (ambas aplicaciones coexisten y conectan al backend) |
 | Landing Page (`trakto-website`) | Auditoría de HTML/titulares/términos/recursos | **PASS** (0 puntos finales en `h1`–`h3`, 0 términos prohibidos, 0 imágenes faltantes) |
 
-#### 4.2.3.5. Execution Evidence for Sprint Review
+#### 4.2.3.6. Execution Evidence for Sprint Review
 
 A continuación se muestran capturas reales ejecutadas sobre el emulador `Pixel_7_Natura` (API 33) conectado al backend Spring Boot en ejecución:
 
@@ -4896,20 +4914,20 @@ A continuación se muestran capturas reales ejecutadas sobre el emulador `Pixel_
 | ![Android Viajes y Métricas](./assets/images/tb2/02_android_carrier_trips.png) | ![Flutter Mis Envíos](./assets/images/tb2/05_flutter_client_shipments.png) |
 | ![Android Detalle y Mapa](./assets/images/tb2/03_android_carrier_trip_detail_map.png) | ![Flutter Mapa OSM](./assets/images/tb2/06_flutter_client_osm_map.png) |
 
-#### 4.2.3.6. Services Documentation Evidence for Sprint Review
+#### 4.2.3.7. Services Documentation Evidence for Sprint Review
 
 El contrato OpenAPI 3.1 generado en vivo desde `/v3/api-docs` cuenta con **49 rutas** y **56 operaciones HTTP**, esquema de seguridad global `bearerAuth` (HTTP Bearer JWT), operaciones CRUD completas incluyendo `DELETE /api/v1/vehicles/{vehicleId}`, módulos de `IAM`, `Profiles`, `Fleet`, `Routes` (incluyendo geocodificación gratuita OSM), `Trip` (incluyendo métricas, progreso y eventos), `Tracking` e `Incidents`.
 
-#### 4.2.3.7. Software Deployment Evidence for Sprint Review
+#### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
 - **Arquitectura de costo cero (USD 0.00 / PEN 0.00):** `Dockerfile` multi-etapa con usuario no-root (`10001`), límites de memoria para Render Free (`512 MB`), `render.yaml` listo para despliegue desde rama GitHub, perfil `cloud` configurado para **TiDB Cloud Starter** (MySQL TLS puerto `4000`) y enrutamiento gratuito OpenRouteService/OSRM + OpenStreetMap.
-- **Estado de publicación pública:** `[PENDIENTE DE ACTIVACIÓN HUMANA]` — El despliegue HTTPS en Render Free, la creación de la instancia gratuita TiDB Cloud Starter y la publicación de APKs en Firebase App Distribution requieren autenticación personal del responsable en sus respectivas consolas web (sin tarjeta bancaria). La guía operativa paso a paso se encuentra documentada en `diagnostics/TRK-003/TRK-003_DEPLOYMENT.md`.
+- **Estado de publicación pública:** El backend existente responde en Render y utiliza la base configurada en TiDB; las verificaciones TRK-004B registraron autenticación y lecturas. Los cambios locales posteriores aún no están desplegados. Firebase App Distribution y la invitación al docente permanecen pendientes de autorización y evidencia.
 
-#### 4.2.3.8. Team Collaboration Insights during Sprint
+#### 4.2.3.9. Team Collaboration Insights during Sprint
 
 `[PENDIENTE DE EVIDENCIA HUMANA]` — Adjuntar captura actualizada de GitHub Contributors / Insights tras la revisión y fusión aprobada de las ramas `feature/trk-003-*` por el equipo, así como el registro verídico de evaluación del Team Leader.
 
-#### 4.2.3.9. Sprint Retrospective
+**Retrospectiva del Sprint 3**
 
 - **Lo que funcionó bien:** La separación arquitectónica en dos aplicaciones independientes sobre un mismo backend multi-tenant permitió validar con claridad las necesidades de transportistas y clientes sin mezclar permisos ni pantallas. El uso de OpenStreetMap (Nominatim + OSRM/ORS + `flutter_map`) eliminó la dependencia de APIs de pago.
 - **Oportunidades de mejora:** Completar el despliegue público en Render Free + TiDB Cloud Starter, ejecutar pruebas en teléfono físico Android con GPS en campo y culminar las entrevistas de validación grabadas con representantes reales de ambos segmentos.
